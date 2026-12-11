@@ -7,9 +7,12 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:workmanager/workmanager.dart';
 
 import '../models/deadline.dart';
+import '../models/deadline_type.dart';
 import '../models/reminder.dart';
 import '../data/hive_deadline_adapter.dart';
 import 'recurrence_service.dart';
+import '../l10n/app_localizations.dart';
+import '../utils/locale_utils.dart';
 
 /// Unique task name for the periodic background notification refresh.
 const String backgroundTaskName = 'de.fristfix.refreshNotifications';
@@ -56,6 +59,9 @@ Future<void> _refreshRecurringNotifications() async {
   );
   await plugin.initialize(settings);
 
+  final locale = await resolvePersistedOrSystemLocale();
+  final l10n = lookupAppLocalizations(locale);
+
   final recurrenceService = const RecurrenceService();
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
@@ -92,10 +98,10 @@ Future<void> _refreshRecurringNotifications() async {
         await box.put(key, HiveDeadlineAdapter.toHiveValue(updated));
 
         // Schedule notifications for the updated deadline
-        await _scheduleNotificationsForDeadline(plugin, updated, recurrenceService);
+        await _scheduleNotificationsForDeadline(plugin, updated, recurrenceService, l10n);
       } else {
         // Due date is in the future – ensure notifications are scheduled
-        await _scheduleNotificationsForDeadline(plugin, deadline, recurrenceService);
+        await _scheduleNotificationsForDeadline(plugin, deadline, recurrenceService, l10n);
       }
     } catch (e) {
       debugPrint('Background: error processing deadline $key: $e');
@@ -108,6 +114,7 @@ Future<void> _scheduleNotificationsForDeadline(
   FlutterLocalNotificationsPlugin plugin,
   Deadline deadline,
   RecurrenceService recurrenceService,
+  AppLocalizations l10n,
 ) async {
   final reminderDates = recurrenceService.calculateReminderDates(deadline);
   final effectiveReminders = deadline.effectiveReminders;
@@ -117,9 +124,9 @@ Future<void> _scheduleNotificationsForDeadline(
     if (scheduledDate.isBefore(DateTime.now())) continue;
 
     final id = _notificationId(deadline.id, i);
-    final body = _buildBody(deadline, effectiveReminders[i]);
+    final body = _buildBody(l10n, deadline, effectiveReminders[i]);
 
-    await _schedule(plugin, id, deadline.title, body, scheduledDate);
+    await _schedule(plugin, id, deadline.title, body, scheduledDate, l10n);
   }
 
   // Due-date notification at 9:00 AM
@@ -133,12 +140,12 @@ Future<void> _scheduleNotificationsForDeadline(
     0,
   );
   if (dueDateTime.isAfter(DateTime.now())) {
-    final typeLabel = deadline.type.label;
+    final typeLabel = deadline.type.label(l10n);
     final body = deadline.isRecurring
-        ? '$typeLabel ist heute fällig. (${deadline.recurrenceLabel})'
-        : '$typeLabel ist heute fällig.';
+        ? l10n.notificationDueTodayWithRecurrence(typeLabel, deadline.recurrenceLabel(l10n))
+        : l10n.notificationDueToday(typeLabel);
     await _schedule(
-        plugin, _notificationId(deadline.id, 999), deadline.title, body, dueDateTime);
+        plugin, _notificationId(deadline.id, 999), deadline.title, body, dueDateTime, l10n);
   }
 }
 
@@ -148,13 +155,14 @@ Future<void> _schedule(
   String title,
   String body,
   DateTime scheduledDate,
+  AppLocalizations l10n,
 ) async {
   final tzScheduledDate = tz.TZDateTime.from(scheduledDate, tz.local);
 
-  const androidDetails = AndroidNotificationDetails(
+  final androidDetails = AndroidNotificationDetails(
     'deadline_reminders',
-    'Fristen-Erinnerungen',
-    channelDescription: 'Erinnerungen an wichtige Fristen',
+    l10n.notificationChannelName,
+    channelDescription: l10n.notificationChannelDescription,
     importance: Importance.high,
     priority: Priority.high,
   );
@@ -163,7 +171,7 @@ Future<void> _schedule(
     presentBadge: true,
     presentSound: true,
   );
-  const details = NotificationDetails(android: androidDetails, iOS: iosDetails);
+  final details = NotificationDetails(android: androidDetails, iOS: iosDetails);
 
   await plugin.zonedSchedule(
     id,
@@ -181,13 +189,13 @@ int _notificationId(String deadlineId, int index) {
   return '${deadlineId}_idx_$index'.hashCode.abs() % 2147483647;
 }
 
-String _buildBody(Deadline deadline, Reminder reminder) {
-  final typeLabel = deadline.type.label;
-  final label = reminder.label;
+String _buildBody(AppLocalizations l10n, Deadline deadline, Reminder reminder) {
+  final typeLabel = deadline.type.label(l10n);
+  final label = reminder.label(l10n);
   if (deadline.isRecurring) {
-    return '$typeLabel: $label (${deadline.recurrenceLabel})';
+    return l10n.notificationBodyWithRecurrence(typeLabel, label, deadline.recurrenceLabel(l10n));
   }
-  return '$typeLabel: $label';
+  return l10n.notificationBody(typeLabel, label);
 }
 
 /// Service class to initialize and register the background task.

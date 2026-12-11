@@ -1,3 +1,5 @@
+import '../l10n/app_localizations.dart';
+
 /// Types of reminders.
 enum ReminderType {
   /// Relative reminder: offset before the due date (in minutes).
@@ -35,31 +37,30 @@ class Reminder {
   });
 
   /// Human-readable label for this reminder.
-  String get label {
+  String label(AppLocalizations l10n) {
     if (type == ReminderType.absolute && exactDateTime != null) {
-      return 'Am ${exactDateTime!.day}.${exactDateTime!.month}. um ${exactDateTime!.hour.toString().padLeft(2, '0')}:${exactDateTime!.minute.toString().padLeft(2, '0')} Uhr';
+      final time =
+          '${exactDateTime!.hour.toString().padLeft(2, '0')}:${exactDateTime!.minute.toString().padLeft(2, '0')}';
+      return l10n.reminderAbsolute(exactDateTime!.day, exactDateTime!.month, time);
     }
 
-    if (offsetMinutes == null) return 'Unbekannt';
+    if (offsetMinutes == null) return l10n.reminderUnknown;
 
     final minutes = offsetMinutes!;
     if (minutes >= 1440) {
       final days = minutes ~/ 1440;
-      if (days == 1) return '1 Tag vorher';
-      if (days == 7) return '1 Woche vorher';
-      if (days == 14) return '2 Wochen vorher';
-      if (days == 30) return '1 Monat vorher';
-      if (days == 60) return '2 Monate vorher';
-      if (days == 90) return '3 Monate vorher';
-      return '$days Tage vorher';
+      if (days == 7) return l10n.reminderWeeksBefore(1);
+      if (days == 14) return l10n.reminderWeeksBefore(2);
+      if (days == 30) return l10n.reminderMonthsBefore(1);
+      if (days == 60) return l10n.reminderMonthsBefore(2);
+      if (days == 90) return l10n.reminderMonthsBefore(3);
+      return l10n.reminderDaysBefore(days);
     }
     if (minutes >= 60) {
       final hours = minutes ~/ 60;
-      if (hours == 1) return '1 Stunde vorher';
-      return '$hours Stunden vorher';
+      return l10n.reminderHoursBefore(hours);
     }
-    if (minutes == 1) return '1 Minute vorher';
-    return '$minutes Minuten vorher';
+    return l10n.reminderMinutesBefore(minutes);
   }
 
   /// Convert days-before (legacy format) to a Reminder.

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/recurrence.dart';
 import '../theme/app_colors.dart';
+import '../l10n/l10n_extensions.dart';
 
 /// Widget for selecting recurrence type.
 class RecurrenceSelector extends StatelessWidget {
@@ -23,7 +24,7 @@ class RecurrenceSelector extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Wiederholung',
+          context.l10n.addDeadlineSummaryRecurrence,
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
@@ -75,7 +76,7 @@ class RecurrenceSelector extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  type.label,
+                  type.label(context.l10n),
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
@@ -104,7 +105,7 @@ class RecurrenceSelector extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Benutzerdefiniertes Intervall',
+            context.l10n.recurrenceCustomIntervalLabel,
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -115,7 +116,7 @@ class RecurrenceSelector extends StatelessWidget {
           Row(
             children: [
               Text(
-                'Alle',
+                context.l10n.recurrenceEvery,
                 style: TextStyle(
                   fontSize: 15,
                   color: AppColors.textOf(context),
@@ -159,7 +160,7 @@ class RecurrenceSelector extends StatelessWidget {
                   items: RecurrenceUnit.values.map((unit) {
                     return DropdownMenuItem(
                       value: unit,
-                      child: Text(unit.label),
+                      child: Text(unit.label(context.l10n, current.interval)),
                     );
                   }).toList(),
                   onChanged: (unit) {

@@ -10,6 +10,7 @@ import '../../utils/date_utils.dart';
 import '../../widgets/primary_button.dart';
 import '../../widgets/recurrence_selector.dart';
 import '../../widgets/reminder_selector.dart';
+import '../../l10n/l10n_extensions.dart';
 
 class EditDeadlineScreen extends StatefulWidget {
   final Deadline deadline;
@@ -97,8 +98,8 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Gespeichert. Wir erinnern dich rechtzeitig.'),
+        SnackBar(
+          content: Text(context.l10n.editDeadlineSaved),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -108,20 +109,21 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: widget.onCancel,
         ),
-        title: const Text('Bearbeiten'),
+        title: Text(l10n.editDeadlineTitle),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
           // Name
           Text(
-            'Name',
+            l10n.addDeadlineNameLabelDefault,
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -131,15 +133,15 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
           const SizedBox(height: 8),
           TextField(
             controller: _nameController,
-            decoration: const InputDecoration(
-              hintText: 'z. B. Handyvertrag Vodafone',
+            decoration: InputDecoration(
+              hintText: l10n.editDeadlineNameHint,
             ),
           ),
           const SizedBox(height: 20),
 
           // Kategorie
           Text(
-            'Kategorie',
+            l10n.editDeadlineCategoryLabel,
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -178,7 +180,7 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
                               : AppColors.mutedOf(context)),
                       const SizedBox(width: 6),
                       Text(
-                        cat.label,
+                        cat.label(l10n),
                         style: TextStyle(
                           fontSize: 13,
                           color: isSelected
@@ -199,7 +201,7 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
 
           // Datum
           Text(
-            'Datum',
+            l10n.editDeadlineDateLabel,
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -214,7 +216,7 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
                 initialDate: _dueDate,
                 firstDate: DateTime(2020),
                 lastDate: DateTime(2040),
-                locale: const Locale('de', 'DE'),
+                locale: Localizations.localeOf(context),
               );
               if (picked != null) setState(() => _dueDate = picked);
             },
@@ -247,7 +249,7 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
 
           // Anbieter
           Text(
-            'Anbieter (optional)',
+            l10n.editDeadlineProviderLabel,
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -257,8 +259,8 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
           const SizedBox(height: 8),
           TextField(
             controller: _providerController,
-            decoration: const InputDecoration(
-              hintText: 'z. B. Vodafone',
+            decoration: InputDecoration(
+              hintText: l10n.editDeadlineProviderHint,
             ),
           ),
           const SizedBox(height: 24),
@@ -291,7 +293,7 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
 
           // Notiz
           Text(
-            'Notiz (optional)',
+            l10n.editDeadlineNotesLabel,
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -301,15 +303,15 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
           const SizedBox(height: 8),
           TextField(
             controller: _notesController,
-            decoration: const InputDecoration(
-              hintText: 'z. B. Kundennummer, Tarif',
+            decoration: InputDecoration(
+              hintText: l10n.editDeadlineNotesHint,
             ),
             maxLines: 3,
           ),
           const SizedBox(height: 32),
 
           PrimaryButton(
-            label: 'Änderungen speichern',
+            label: l10n.editDeadlineSave,
             onPressed: _save,
           ),
           const SizedBox(height: 12),
@@ -318,7 +320,7 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
             height: 56,
             child: OutlinedButton(
               onPressed: widget.onCancel,
-              child: const Text('Abbrechen'),
+              child: Text(l10n.commonCancel),
             ),
           ),
           const SizedBox(height: 40),

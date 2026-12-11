@@ -10,6 +10,9 @@ import 'data/local_deadline_repository.dart';
 import 'providers/deadline_provider.dart';
 import 'providers/app_state_provider.dart';
 import 'providers/theme_provider.dart';
+import 'providers/locale_provider.dart';
+import 'l10n/app_localizations.dart';
+import 'l10n/l10n_extensions.dart';
 import 'screens/onboarding/onboarding_screen.dart';
 import 'screens/dashboard/dashboard_screen.dart';
 import 'screens/deadlines/deadlines_screen.dart';
@@ -71,26 +74,37 @@ class FristFixApp extends StatelessWidget {
             return tp;
           },
         ),
+        ChangeNotifierProvider(
+          create: (_) {
+            final lp = LocaleProvider();
+            lp.loadLocale();
+            return lp;
+          },
+        ),
         // Provide services for screens that need direct access
         Provider<AuthService>.value(value: authService),
         Provider<SyncService>.value(value: syncService),
         Provider<NotificationService>.value(value: notificationService),
       ],
-      child: Consumer<ThemeProvider>(
-        builder: (context, themeProvider, _) {
+      child: Consumer2<ThemeProvider, LocaleProvider>(
+        builder: (context, themeProvider, localeProvider, _) {
           return MaterialApp(
             title: 'FristFix',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
             themeMode: themeProvider.themeMode,
+            locale: localeProvider.locale,
             localizationsDelegates: const [
+              AppLocalizations.delegate,
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
             supportedLocales: const [
-              Locale('de', 'DE'),
+              Locale('de'),
+              Locale('en'),
+              Locale('es'),
             ],
             home: _AppShell(storageService: storageService),
           );
@@ -282,7 +296,7 @@ class _AppShellState extends State<_AppShell> {
           return ImprintScreen(onBack: _closeOverlay);
         case _OverlayScreen.addDeadline:
           return AddDeadlineScreen(
-            key: ValueKey(_pendingSuggestion?.label ?? 'add'),
+            key: ValueKey(_pendingSuggestion?.key.name ?? 'add'),
             onComplete: () {
               _closeOverlay();
               setState(() => _currentTab = 0);
@@ -333,26 +347,26 @@ class _AppShellState extends State<_AppShell> {
             setState(() => _currentTab = index);
           }
         },
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.dashboard_outlined),
-            activeIcon: Icon(Icons.dashboard),
-            label: 'Übersicht',
+            icon: const Icon(Icons.dashboard_outlined),
+            activeIcon: const Icon(Icons.dashboard),
+            label: context.l10n.navOverview,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.calendar_month_outlined),
-            activeIcon: Icon(Icons.calendar_month),
-            label: 'Kalender',
+            icon: const Icon(Icons.calendar_month_outlined),
+            activeIcon: const Icon(Icons.calendar_month),
+            label: context.l10n.navCalendar,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.list_alt_outlined),
-            activeIcon: Icon(Icons.list_alt),
-            label: 'Fristen',
+            icon: const Icon(Icons.list_alt_outlined),
+            activeIcon: const Icon(Icons.list_alt),
+            label: context.l10n.navDeadlines,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.add_circle_outline),
-            activeIcon: Icon(Icons.add_circle),
-            label: 'Hinzufügen',
+            icon: const Icon(Icons.add_circle_outline),
+            activeIcon: const Icon(Icons.add_circle),
+            label: context.l10n.navAdd,
           ),
         ],
       ),

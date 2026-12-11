@@ -8,6 +8,45 @@ import '../../models/deadline_suggestion.dart';
 import '../../widgets/deadline_card.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/fade_slide_in.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n_extensions.dart';
+
+enum _FilterKey {
+  all,
+  soonImportant,
+  critical,
+  contracts,
+  ids,
+  car,
+  housing,
+  tax,
+  done,
+}
+
+extension _FilterKeyL10n on _FilterKey {
+  String label(AppLocalizations l10n) {
+    switch (this) {
+      case _FilterKey.all:
+        return l10n.deadlinesFilterAll;
+      case _FilterKey.soonImportant:
+        return l10n.deadlinesFilterSoonImportant;
+      case _FilterKey.critical:
+        return l10n.deadlinesFilterCritical;
+      case _FilterKey.contracts:
+        return l10n.deadlinesFilterContracts;
+      case _FilterKey.ids:
+        return l10n.deadlinesFilterIds;
+      case _FilterKey.car:
+        return l10n.deadlinesFilterCar;
+      case _FilterKey.housing:
+        return l10n.deadlinesFilterHousing;
+      case _FilterKey.tax:
+        return l10n.deadlinesFilterTax;
+      case _FilterKey.done:
+        return l10n.deadlinesFilterDone;
+    }
+  }
+}
 
 class DeadlinesScreen extends StatefulWidget {
   final void Function(String id) onOpenDetail;
@@ -28,22 +67,13 @@ class DeadlinesScreen extends StatefulWidget {
 }
 
 class _DeadlinesScreenState extends State<DeadlinesScreen> {
-  String _selectedFilter = 'Alle';
+  _FilterKey _selectedFilter = _FilterKey.all;
 
-  final List<String> _filters = [
-    'Alle',
-    'Bald wichtig',
-    'Kritisch',
-    'Verträge',
-    'Ausweise',
-    'Auto',
-    'Wohnung',
-    'Steuer',
-    'Erledigt',
-  ];
+  static const List<_FilterKey> _filters = _FilterKey.values;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Consumer<DeadlineProvider>(
       builder: (context, provider, _) {
         final hasAnyDeadlines =
@@ -54,7 +84,7 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
         if (!hasAnyDeadlines) {
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Meine Fristen'),
+              title: Text(l10n.deadlinesTitle),
               actions: [
                 IconButton(
                   icon: const Icon(Icons.settings_outlined),
@@ -62,7 +92,7 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
                 ),
               ],
             ),
-            body: _buildGlobalEmptyState(),
+            body: _buildGlobalEmptyState(context),
           );
         }
 
@@ -70,7 +100,7 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
 
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Meine Fristen'),
+            title: Text(l10n.deadlinesTitle),
             actions: [
               IconButton(
                 icon: const Icon(Icons.settings_outlined),
@@ -84,7 +114,7 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Text(
-                  'Alles, was du nicht vergessen möchtest.',
+                  l10n.deadlinesSubtitle,
                   style: TextStyle(
                     fontSize: 14,
                     color: AppColors.mutedOf(context),
@@ -103,7 +133,7 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
                     final filter = _filters[index];
                     final isSelected = filter == _selectedFilter;
                     return FilterChip(
-                      label: Text(filter),
+                      label: Text(filter.label(l10n)),
                       selected: isSelected,
                       onSelected: (_) =>
                           setState(() => _selectedFilter = filter),
@@ -137,12 +167,12 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
                 child: deadlines.isEmpty
                     ? EmptyState(
                         icon: Icons.check_circle_outline,
-                        headline: _selectedFilter == 'Erledigt'
-                            ? 'Keine erledigten Fristen'
-                            : 'Keine Fristen in dieser Kategorie',
-                        subline: _selectedFilter == 'Erledigt'
-                            ? 'Erledigte Fristen erscheinen hier.'
-                            : 'Alles entspannt. Wir melden uns rechtzeitig.',
+                        headline: _selectedFilter == _FilterKey.done
+                            ? l10n.deadlinesEmptyDoneTitle
+                            : l10n.deadlinesEmptyCategoryTitle,
+                        subline: _selectedFilter == _FilterKey.done
+                            ? l10n.deadlinesEmptyDoneSubtitle
+                            : l10n.deadlinesEmptyCategorySubtitle,
                       )
                     : ListView.separated(
                         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -172,7 +202,8 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
     );
   }
 
-  Widget _buildGlobalEmptyState() {
+  Widget _buildGlobalEmptyState(BuildContext context) {
+    final l10n = context.l10n;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(32),
       child: Column(
@@ -185,7 +216,7 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
           ),
           const SizedBox(height: 24),
           Text(
-            'Noch keine Fristen gespeichert',
+            l10n.emptyStateNoDeadlinesTitle,
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
@@ -195,7 +226,7 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Speichere deine erste Frist und FristFix erinnert dich rechtzeitig.',
+            l10n.emptyStateNoDeadlinesSubtitle,
             style: TextStyle(
               fontSize: 15,
               color: AppColors.mutedOf(context),
@@ -208,14 +239,14 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
             width: double.infinity,
             child: ElevatedButton(
               onPressed: widget.onAddDeadline,
-              child: const Text('Erste Frist hinzufügen'),
+              child: Text(l10n.commonAddFirstDeadline),
             ),
           ),
           const SizedBox(height: 32),
           Align(
             alignment: Alignment.centerLeft,
             child: Text(
-              'Häufige Fristen',
+              l10n.commonFrequentDeadlines,
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
@@ -247,7 +278,7 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
                         Icon(s.icon, size: 16, color: AppColors.primaryOf(context)),
                         const SizedBox(width: 6),
                         Text(
-                          s.label,
+                          s.key.label(l10n),
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
@@ -274,8 +305,8 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
       SnackBar(
         content: Text(
           deadline.isRecurring
-              ? 'Erledigt. Nächste Frist wurde erstellt.'
-              : 'Erledigt. Diese Frist wurde archiviert.',
+              ? context.l10n.snackbarCompletedRecurring
+              : context.l10n.snackbarCompletedArchived,
         ),
         behavior: SnackBarBehavior.floating,
       ),
@@ -284,28 +315,28 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
 
   List _getFilteredDeadlines(DeadlineProvider provider) {
     switch (_selectedFilter) {
-      case 'Bald wichtig':
+      case _FilterKey.soonImportant:
         return provider.soonImportantDeadlines;
-      case 'Kritisch':
+      case _FilterKey.critical:
         return provider.criticalDeadlines;
-      case 'Verträge':
+      case _FilterKey.contracts:
         return provider.activeDeadlines
             .where((d) =>
                 d.category == DeadlineCategory.handyInternet ||
                 d.category == DeadlineCategory.stromGas ||
                 d.category == DeadlineCategory.versicherung)
             .toList();
-      case 'Ausweise':
+      case _FilterKey.ids:
         return provider.filterByCategory(DeadlineCategory.ausweisPass);
-      case 'Auto':
+      case _FilterKey.car:
         return provider.filterByCategory(DeadlineCategory.autoTuev);
-      case 'Wohnung':
+      case _FilterKey.housing:
         return provider.filterByCategory(DeadlineCategory.wohnungMiete);
-      case 'Steuer':
+      case _FilterKey.tax:
         return provider.filterByCategory(DeadlineCategory.steuer);
-      case 'Erledigt':
+      case _FilterKey.done:
         return provider.completedDeadlines;
-      default:
+      case _FilterKey.all:
         return provider.activeDeadlines;
     }
   }

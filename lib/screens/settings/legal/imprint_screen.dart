@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../theme/app_colors.dart';
+import '../../../l10n/l10n_extensions.dart';
 
 class ImprintScreen extends StatelessWidget {
   final VoidCallback onBack;
@@ -9,36 +10,27 @@ class ImprintScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: onBack),
-        title: const Text('Impressum'),
+        title: Text(l10n.imprintTitle),
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         children: [
-          Text('Impressum', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.textOf(context), height: 1.3)),
+          Text(l10n.imprintHeadline, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.textOf(context), height: 1.3)),
           const SizedBox(height: 24),
 
-          _section(context, 'Angaben gemäß § 5 DDG',
-            'Philipp Schaefer\n'
-            'Cortijo las padillas 2\n'
-            '29749 Almayate\n'
-            'Spanien'),
+          _section(context, l10n.imprintSection1Title, l10n.imprintAddressBody),
           const SizedBox(height: 8),
           _emailRow(context),
 
           const SizedBox(height: 24),
-          _section(context, 'Verantwortlich für den Inhalt',
-            'Philipp Schaefer\n'
-            'Cortijo las padillas 2\n'
-            '29749 Almayate\n'
-            'Spanien'),
+          _section(context, l10n.imprintSection2Title, l10n.imprintAddressBody),
 
           const SizedBox(height: 24),
-          _section(context, 'Hinweis zur App',
-            'FristFix ist kein Vergleichsportal, vermittelt keine Verträge und bietet keine Rechts-, Steuer- oder Vertragsberatung.\n\n'
-            'FristFix ist eine organisatorische Erinnerungs- und Planungshilfe. Die Verantwortung für die Richtigkeit, Prüfung und Einhaltung von Fristen liegt beim Nutzer.'),
+          _section(context, l10n.imprintSection3Title, l10n.imprintSection3Body),
 
           const SizedBox(height: 40),
         ],
@@ -63,7 +55,7 @@ class ImprintScreen extends StatelessWidget {
       onTap: () {
         Clipboard.setData(const ClipboardData(text: email));
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('E-Mail-Adresse kopiert.')),
+          SnackBar(content: Text(context.l10n.imprintEmailCopied)),
         );
       },
       child: Row(

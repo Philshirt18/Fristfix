@@ -8,6 +8,8 @@ import '../../providers/app_state_provider.dart';
 import '../../providers/deadline_provider.dart';
 import '../../widgets/app_card.dart';
 import '../../widgets/primary_button.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n_extensions.dart';
 
 class SignupScreen extends StatefulWidget {
   final VoidCallback onBack;
@@ -47,13 +49,14 @@ class _SignupScreenState extends State<SignupScreen> {
               ? () => setState(() { _showEmailForm = false; _errorText = null; })
               : widget.onBack,
         ),
-        title: const Text('Fristen sichern'),
+        title: Text(context.l10n.signupTitle),
       ),
       body: _showEmailForm ? _buildEmailForm(context) : _buildMethodSelection(context),
     );
   }
 
   Widget _buildMethodSelection(BuildContext context) {
+    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
@@ -67,25 +70,25 @@ class _SignupScreenState extends State<SignupScreen> {
           child: Icon(Icons.cloud_outlined, size: 32, color: AppColors.primaryOf(context)),
         ),
         const SizedBox(height: 24),
-        Text('Fristen kostenlos sichern',
+        Text(l10n.signupMethodHeadline,
           style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.textOf(context))),
         const SizedBox(height: 8),
-        Text('Erstelle ein kostenloses Konto, damit deine Fristen beim Gerätewechsel erhalten bleiben.',
+        Text(l10n.signupMethodSubtitle,
           style: TextStyle(fontSize: 15, color: AppColors.mutedOf(context), height: 1.5)),
         const SizedBox(height: 32),
 
         // Google
-        _authButton(context, icon: Icons.g_mobiledata, label: 'Mit Google fortfahren',
+        _authButton(context, icon: Icons.g_mobiledata, label: l10n.signupGoogle,
           onTap: () => _handleGoogleSignIn(context)),
         const SizedBox(height: 12),
 
         // Apple
-        _authButton(context, icon: Icons.apple, label: 'Mit Apple fortfahren',
+        _authButton(context, icon: Icons.apple, label: l10n.signupApple,
           onTap: () => _handleAppleSignIn(context)),
         const SizedBox(height: 12),
 
         // Email
-        _authButton(context, icon: Icons.mail_outline, label: 'Mit E-Mail sichern',
+        _authButton(context, icon: Icons.mail_outline, label: l10n.signupEmail,
           onTap: () => setState(() => _showEmailForm = true)),
 
         const SizedBox(height: 32),
@@ -96,7 +99,7 @@ class _SignupScreenState extends State<SignupScreen> {
         Center(
           child: TextButton(
             onPressed: widget.onBack,
-            child: Text('Später', style: TextStyle(color: AppColors.mutedOf(context))),
+            child: Text(l10n.commonLater, style: TextStyle(color: AppColors.mutedOf(context))),
           ),
         ),
         const SizedBox(height: 32),
@@ -105,35 +108,36 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   Widget _buildEmailForm(BuildContext context) {
+    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
         const SizedBox(height: 16),
-        Text('Mit E-Mail sichern',
+        Text(l10n.signupEmailFormHeadline,
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textOf(context))),
         const SizedBox(height: 8),
-        Text('Gib deine E-Mail-Adresse und ein Passwort ein. Falls du noch kein Konto hast, wird automatisch eines erstellt.',
+        Text(l10n.signupEmailFormSubtitle,
           style: TextStyle(fontSize: 14, color: AppColors.mutedOf(context), height: 1.5)),
         const SizedBox(height: 32),
 
-        Text('E-Mail', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textOf(context))),
+        Text(l10n.signupEmailLabel, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textOf(context))),
         const SizedBox(height: 8),
         TextField(
           controller: _emailController,
           keyboardType: TextInputType.emailAddress,
           autocorrect: false,
-          decoration: const InputDecoration(hintText: 'deine@email.de'),
+          decoration: InputDecoration(hintText: l10n.signupEmailHint),
           textInputAction: TextInputAction.next,
         ),
         const SizedBox(height: 20),
 
         Row(
           children: [
-            Text('Passwort', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textOf(context))),
+            Text(l10n.signupPasswordLabel, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textOf(context))),
             const Spacer(),
             GestureDetector(
               onTap: () => _handlePasswordReset(context),
-              child: Text('Passwort vergessen?', style: TextStyle(fontSize: 13, color: AppColors.primaryOf(context), fontWeight: FontWeight.w500)),
+              child: Text(l10n.signupPasswordForgot, style: TextStyle(fontSize: 13, color: AppColors.primaryOf(context), fontWeight: FontWeight.w500)),
             ),
           ],
         ),
@@ -141,7 +145,7 @@ class _SignupScreenState extends State<SignupScreen> {
         TextField(
           controller: _passwordController,
           obscureText: true,
-          decoration: const InputDecoration(hintText: 'Mindestens 6 Zeichen'),
+          decoration: InputDecoration(hintText: l10n.signupPasswordHint),
           textInputAction: TextInputAction.done,
           onSubmitted: (_) => _handleEmailSignIn(context),
         ),
@@ -153,7 +157,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
         const SizedBox(height: 32),
         PrimaryButton(
-          label: 'Kostenlos sichern',
+          label: l10n.signupSaveFree,
           isLoading: _isLoading,
           onPressed: () => _handleEmailSignIn(context),
         ),
@@ -167,6 +171,7 @@ class _SignupScreenState extends State<SignupScreen> {
   // --- Auth handlers ---
 
   Future<void> _handleGoogleSignIn(BuildContext context) async {
+    final l10n = context.l10n;
     setState(() => _isLoading = true);
     try {
       final authService = context.read<AuthService>();
@@ -175,13 +180,14 @@ class _SignupScreenState extends State<SignupScreen> {
         await _onLoginSuccess(context);
       }
     } catch (e) {
-      if (mounted) _showError(context, 'Das hat leider nicht geklappt. Bitte versuche es später erneut.');
+      if (mounted) _showError(context, l10n.signupErrorGeneric);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
   }
 
   Future<void> _handleAppleSignIn(BuildContext context) async {
+    final l10n = context.l10n;
     setState(() => _isLoading = true);
     try {
       final authService = context.read<AuthService>();
@@ -190,22 +196,23 @@ class _SignupScreenState extends State<SignupScreen> {
         await _onLoginSuccess(context);
       }
     } catch (e) {
-      if (mounted) _showError(context, 'Das hat leider nicht geklappt. Bitte versuche es später erneut.');
+      if (mounted) _showError(context, l10n.signupErrorGeneric);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
   }
 
   Future<void> _handleEmailSignIn(BuildContext context) async {
+    final l10n = context.l10n;
     final email = _emailController.text.trim();
     final password = _passwordController.text;
 
     if (email.isEmpty) {
-      setState(() => _errorText = 'Bitte gib deine E-Mail-Adresse ein.');
+      setState(() => _errorText = l10n.signupErrorEmailMissing);
       return;
     }
     if (password.length < 6) {
-      setState(() => _errorText = 'Das Passwort muss mindestens 6 Zeichen haben.');
+      setState(() => _errorText = l10n.signupErrorPasswordTooShort);
       return;
     }
 
@@ -213,14 +220,13 @@ class _SignupScreenState extends State<SignupScreen> {
 
     try {
       final authService = context.read<AuthService>() as FirebaseAuthService;
-      final isNewUser = !authService.isLoggedIn;
       final user = await authService.signInWithEmail(email, password);
       if (user != null && mounted) {
         await _onLoginSuccess(context, showVerificationHint: !authService.isEmailVerified);
       }
     } catch (e) {
       if (mounted) {
-        final msg = _mapAuthError(e);
+        final msg = _mapAuthError(l10n, e);
         setState(() => _errorText = msg);
       }
     } finally {
@@ -229,9 +235,10 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   Future<void> _handlePasswordReset(BuildContext context) async {
+    final l10n = context.l10n;
     final email = _emailController.text.trim();
     if (email.isEmpty) {
-      setState(() => _errorText = 'Bitte gib zuerst deine E-Mail-Adresse ein.');
+      setState(() => _errorText = l10n.signupErrorEmailMissingForReset);
       return;
     }
 
@@ -241,22 +248,23 @@ class _SignupScreenState extends State<SignupScreen> {
       if (mounted) {
         setState(() => _errorText = null);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('E-Mail zum Zurücksetzen wurde an $email gesendet.')),
+          SnackBar(content: Text(l10n.signupResetEmailSent(email))),
         );
       }
     } catch (e) {
       if (mounted) {
         final msg = e.toString().toLowerCase();
         if (msg.contains('user-not-found')) {
-          setState(() => _errorText = 'Kein Konto mit dieser E-Mail-Adresse gefunden.');
+          setState(() => _errorText = l10n.signupErrorUserNotFound);
         } else {
-          setState(() => _errorText = 'Das hat leider nicht geklappt. Bitte versuche es später erneut.');
+          setState(() => _errorText = l10n.signupErrorGeneric);
         }
       }
     }
   }
 
   Future<void> _onLoginSuccess(BuildContext context, {bool showVerificationHint = false}) async {
+    final l10n = context.l10n;
     final appState = context.read<AppStateProvider>();
     final syncService = context.read<SyncService>();
     final deadlineProvider = context.read<DeadlineProvider>();
@@ -277,23 +285,23 @@ class _SignupScreenState extends State<SignupScreen> {
 
     if (mounted) {
       final message = showVerificationHint
-          ? 'Konto erstellt. Bitte bestätige deine E-Mail-Adresse über den Link in deinem Postfach.'
-          : 'Backup aktiviert. Deine Fristen wurden synchronisiert.';
+          ? l10n.signupVerificationHint
+          : l10n.signupBackupActivated;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
       widget.onComplete();
     }
   }
 
-  String _mapAuthError(dynamic e) {
-    if (e is! Exception) return 'Das hat leider nicht geklappt. Bitte versuche es später erneut.';
+  String _mapAuthError(AppLocalizations l10n, dynamic e) {
+    if (e is! Exception) return l10n.signupErrorGeneric;
     final msg = e.toString().toLowerCase();
-    if (msg.contains('email-already-in-use')) return 'Diese E-Mail wird bereits verwendet. Versuche dich anzumelden.';
-    if (msg.contains('wrong-password') || msg.contains('invalid-credential')) return 'E-Mail oder Passwort ist nicht korrekt.';
-    if (msg.contains('invalid-email')) return 'Bitte gib eine gültige E-Mail-Adresse ein.';
-    if (msg.contains('weak-password')) return 'Das Passwort muss mindestens 6 Zeichen haben.';
-    if (msg.contains('too-many-requests')) return 'Zu viele Versuche. Bitte warte einen Moment.';
-    if (msg.contains('network')) return 'Keine Internetverbindung. Bitte prüfe dein Netzwerk.';
-    return 'Das hat leider nicht geklappt. Bitte versuche es später erneut.';
+    if (msg.contains('email-already-in-use')) return l10n.signupErrorEmailInUse;
+    if (msg.contains('wrong-password') || msg.contains('invalid-credential')) return l10n.signupErrorWrongPassword;
+    if (msg.contains('invalid-email')) return l10n.signupErrorInvalidEmail;
+    if (msg.contains('weak-password')) return l10n.signupErrorPasswordTooShort;
+    if (msg.contains('too-many-requests')) return l10n.signupErrorTooManyRequests;
+    if (msg.contains('network')) return l10n.signupErrorNetwork;
+    return l10n.signupErrorGeneric;
   }
 
   void _showError(BuildContext context, String msg) {
@@ -329,7 +337,7 @@ class _SignupScreenState extends State<SignupScreen> {
         children: [
           Icon(Icons.lock_outline, size: 18, color: AppColors.primaryOf(context)),
           const SizedBox(width: 12),
-          Expanded(child: Text('Deine Daten bleiben privat. Wir nutzen dein Konto nur für Backup und Sync.',
+          Expanded(child: Text(context.l10n.signupTrustHint,
             style: TextStyle(fontSize: 13, color: AppColors.primaryOf(context), height: 1.4))),
         ],
       ),
@@ -348,7 +356,7 @@ class _SignupScreenState extends State<SignupScreen> {
         children: [
           Icon(Icons.info_outline, size: 16, color: AppColors.mutedOf(context)),
           const SizedBox(width: 10),
-          Expanded(child: Text('Ohne Konto bleiben deine Fristen nur auf diesem Gerät gespeichert.',
+          Expanded(child: Text(context.l10n.signupLocalHint,
             style: TextStyle(fontSize: 12, color: AppColors.mutedOf(context), height: 1.4))),
         ],
       ),

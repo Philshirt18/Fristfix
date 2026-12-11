@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/primary_button.dart';
+import '../../l10n/l10n_extensions.dart';
 
 class OnboardingScreen extends StatefulWidget {
   final VoidCallback onComplete;
@@ -76,6 +77,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   // --- Screen 1: Value Proposition ---
 
   Widget _buildValueScreen() {
+    final l10n = context.l10n;
     return LayoutBuilder(
       builder: (context, constraints) {
         final isSmall = constraints.maxHeight < 600;
@@ -95,7 +97,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
                 SizedBox(height: isSmall ? 32 : 48),
                 Text(
-                  'Nie wieder wichtige\nFristen verpassen.',
+                  l10n.onboardingValueHeadline,
                   style: TextStyle(
                     fontSize: isSmall ? 26 : 30,
                     fontWeight: FontWeight.w800,
@@ -106,7 +108,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'FristFix erinnert dich rechtzeitig an Verträge, Ausweise, Auto, Steuer und Papierkram.',
+                  l10n.onboardingValueSubtitle,
                   style: TextStyle(
                     fontSize: 16,
                     color: AppColors.mutedOf(context),
@@ -128,7 +130,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       const SizedBox(width: 10),
                       Flexible(
                         child: Text(
-                          'Privat. Werbefrei. Ohne Anbieter-Provisionen.',
+                          l10n.onboardingValueBadge,
                           style: TextStyle(
                             fontSize: 13,
                             color: AppColors.primaryOf(context),
@@ -140,7 +142,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                 ),
                 SizedBox(height: isSmall ? 32 : 48),
-                PrimaryButton(label: 'Loslegen', onPressed: _nextPage),
+                PrimaryButton(label: l10n.onboardingGetStarted, onPressed: _nextPage),
                 const SizedBox(height: 24),
               ],
             ),
@@ -153,16 +155,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   // --- Screen 2: Aha-Moment ---
 
   Widget _buildAhaScreen() {
-    const examples = [
-      'Personalausweis',
-      'Reisepass',
-      'TÜV',
-      'Handyvertrag',
-      'Versicherung',
-      'Steuertermin',
-      'Kita/Schule',
-      'Geburtstag',
-      'Eigene Erinnerung',
+    final l10n = context.l10n;
+    final examples = [
+      l10n.onboardingAhaPersonalausweis,
+      l10n.onboardingAhaReisepass,
+      l10n.onboardingAhaTuev,
+      l10n.onboardingAhaHandyvertrag,
+      l10n.onboardingAhaVersicherung,
+      l10n.onboardingAhaSteuertermin,
+      l10n.onboardingAhaKitaSchule,
+      l10n.onboardingAhaGeburtstag,
+      l10n.onboardingAhaEigeneErinnerung,
     ];
 
     return Padding(
@@ -172,12 +175,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         children: [
           const SizedBox(height: 20),
           Text(
-            'Was möchtest du nicht\nmehr vergessen?',
+            l10n.onboardingAhaHeadline,
             style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textOf(context), height: 1.2),
           ),
           const SizedBox(height: 8),
           Text(
-            'FristFix hilft dir bei typischen Fristen im Alltag.',
+            l10n.onboardingAhaSubtitle,
             style: TextStyle(fontSize: 15, color: AppColors.mutedOf(context), height: 1.5),
           ),
           const SizedBox(height: 28),
@@ -188,12 +191,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const Spacer(),
           Text(
-            'Du kannst später jede Frist selbst eintragen.',
+            l10n.onboardingAhaFootnote,
             style: TextStyle(fontSize: 12, color: AppColors.mutedOf(context)),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
-          PrimaryButton(label: 'Weiter', onPressed: _nextPage),
+          PrimaryButton(label: l10n.commonNext, onPressed: _nextPage),
           const SizedBox(height: 20),
         ],
       ),
@@ -218,6 +221,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   // --- Screen 3: Trust & Privacy ---
 
   Widget _buildTrustScreen() {
+    final l10n = context.l10n;
     return LayoutBuilder(
       builder: (context, constraints) {
         return SingleChildScrollView(
@@ -230,34 +234,34 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 children: [
                   const SizedBox(height: 20),
                   Text(
-                    'Deine Fristen bleiben\ndeine Sache.',
+                    l10n.onboardingTrustHeadline,
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textOf(context), height: 1.2),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'FristFix ist kein Vergleichsportal. Wir zeigen keine Werbung, vermitteln keine Verträge und verkaufen keine Daten.',
+                    l10n.onboardingTrustSubtitle,
                     style: TextStyle(fontSize: 14, color: AppColors.mutedOf(context), height: 1.5),
                   ),
                   const SizedBox(height: 24),
-                  _trustRow(Icons.description_outlined, 'Keine Vertragsabschlüsse', 'FristFix erinnert dich nur. Du entscheidest selbst.'),
+                  _trustRow(Icons.description_outlined, l10n.onboardingTrustRow1Title, l10n.onboardingTrustRow1Text),
                   const SizedBox(height: 12),
-                  _trustRow(Icons.shield_outlined, 'Keine Anbieter-Provisionen', 'Wir verdienen nicht an Wechseln oder Kündigungen.'),
+                  _trustRow(Icons.shield_outlined, l10n.onboardingTrustRow2Title, l10n.onboardingTrustRow2Text),
                   const SizedBox(height: 12),
-                  _trustRow(Icons.smartphone_outlined, 'Ohne Konto nutzbar', 'Deine Fristen bleiben lokal auf deinem Gerät, solange du kein Backup aktivierst.'),
+                  _trustRow(Icons.smartphone_outlined, l10n.onboardingTrustRow3Title, l10n.onboardingTrustRow3Text),
                   const Spacer(),
                   const SizedBox(height: 16),
                   Text(
-                    'Wir speichern nur, was du für deine Fristen einträgst.',
+                    l10n.onboardingTrustFootnote,
                     style: TextStyle(fontSize: 12, color: AppColors.mutedOf(context)),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 16),
-                  PrimaryButton(label: 'Erste Frist hinzufügen', onPressed: widget.onComplete),
+                  PrimaryButton(label: l10n.commonAddFirstDeadline, onPressed: widget.onComplete),
                   const SizedBox(height: 8),
                   SizedBox(
                     width: double.infinity,
                     height: 48,
-                    child: TextButton(onPressed: widget.onComplete, child: const Text('Zur Übersicht')),
+                    child: TextButton(onPressed: widget.onComplete, child: Text(l10n.onboardingTrustToOverview)),
                   ),
                   const SizedBox(height: 16),
                 ],

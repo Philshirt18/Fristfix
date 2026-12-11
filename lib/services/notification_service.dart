@@ -4,8 +4,11 @@ import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:flutter_timezone/flutter_timezone.dart';
 import '../models/deadline.dart';
+import '../models/deadline_type.dart';
 import '../models/reminder.dart';
 import '../services/recurrence_service.dart';
+import '../l10n/app_localizations.dart';
+import '../utils/locale_utils.dart';
 
 /// Handles local notifications for deadline reminders.
 /// Supports both legacy (days-before) and new flexible reminders.
@@ -100,6 +103,9 @@ class NotificationService {
     if (!_initialized || !_permissionGranted) return;
     if (deadline.isCompleted || deadline.isArchived) return;
 
+    final locale = await resolvePersistedOrSystemLocale();
+    final l10n = lookupAppLocalizations(locale);
+
     final reminderDates = _recurrenceService.calculateReminderDates(deadline);
 
     for (int i = 0; i < reminderDates.length; i++) {
@@ -109,6 +115,7 @@ class NotificationService {
       final id = _notificationIdForIndex(deadline.id, i);
       final title = deadline.title;
       final body = _buildBodyFromReminder(
+        l10n,
         deadline,
         deadline.effectiveReminders[i],
       );
@@ -118,6 +125,7 @@ class NotificationService {
         title: title,
         body: body,
         scheduledDate: scheduledDate,
+        l10n: l10n,
       );
     }
 
@@ -137,8 +145,9 @@ class NotificationService {
       await _scheduleNotification(
         id: _notificationIdForIndex(deadline.id, 999),
         title: deadline.title,
-        body: _dueDateBody(deadline),
+        body: _dueDateBody(l10n, deadline),
         scheduledDate: dueDateTime,
+        l10n: l10n,
       );
     }
   }
@@ -184,10 +193,13 @@ class NotificationService {
   Future<void> sendTestNotification() async {
     if (!_initialized) return;
 
-    const androidDetails = AndroidNotificationDetails(
+    final locale = await resolvePersistedOrSystemLocale();
+    final l10n = lookupAppLocalizations(locale);
+
+    final androidDetails = AndroidNotificationDetails(
       'deadline_reminders',
-      'Fristen-Erinnerungen',
-      channelDescription: 'Erinnerungen an wichtige Fristen',
+      l10n.notificationChannelName,
+      channelDescription: l10n.notificationChannelDescription,
       importance: Importance.high,
       priority: Priority.high,
     );
@@ -196,13 +208,13 @@ class NotificationService {
       presentBadge: true,
       presentSound: true,
     );
-    const details =
+    final details =
         NotificationDetails(android: androidDetails, iOS: iosDetails);
 
     await _plugin.show(
       99999,
-      'FristFix Test',
-      'Benachrichtigungen funktionieren!',
+      l10n.notificationTestTitle,
+      l10n.notificationTestBody,
       details,
     );
   }
@@ -217,22 +229,22 @@ class NotificationService {
     return '${deadlineId}_$daysBefore'.hashCode.abs() % 2147483647;
   }
 
-  String _buildBodyFromReminder(Deadline deadline, Reminder reminder) {
-    final typeLabel = deadline.type.label;
-    final label = reminder.label;
+  String _buildBodyFromReminder(AppLocalizations l10n, Deadline deadline, Reminder reminder) {
+    final typeLabel = deadline.type.label(l10n);
+    final label = reminder.label(l10n);
 
     if (deadline.isRecurring) {
-      return '$typeLabel: $label (${deadline.recurrenceLabel})';
+      return l10n.notificationBodyWithRecurrence(typeLabel, label, deadline.recurrenceLabel(l10n));
     }
-    return '$typeLabel: $label';
+    return l10n.notificationBody(typeLabel, label);
   }
 
-  String _dueDateBody(Deadline deadline) {
-    final typeLabel = deadline.type.label;
+  String _dueDateBody(AppLocalizations l10n, Deadline deadline) {
+    final typeLabel = deadline.type.label(l10n);
     if (deadline.isRecurring) {
-      return '$typeLabel ist heute fällig. (${deadline.recurrenceLabel})';
+      return l10n.notificationDueTodayWithRecurrence(typeLabel, deadline.recurrenceLabel(l10n));
     }
-    return '$typeLabel ist heute fällig.';
+    return l10n.notificationDueToday(typeLabel);
   }
 
   Future<void> _scheduleNotification({
@@ -240,16 +252,17 @@ class NotificationService {
     required String title,
     required String body,
     required DateTime scheduledDate,
+    required AppLocalizations l10n,
   }) async {
     final tzScheduledDate = tz.TZDateTime.from(scheduledDate, tz.local);
 
-    const androidDetails = AndroidNotificationDetails(
+    final androidDetails = AndroidNotificationDetails(
       'deadline_reminders',
-      'Fristen-Erinnerungen',
-      channelDescription: 'Erinnerungen an wichtige Fristen',
+      l10n.notificationChannelName,
+      channelDescription: l10n.notificationChannelDescription,
       importance: Importance.high,
       priority: Priority.high,
-      styleInformation: BigTextStyleInformation(''),
+      styleInformation: const BigTextStyleInformation(''),
     );
 
     const iosDetails = DarwinNotificationDetails(
@@ -258,7 +271,7 @@ class NotificationService {
       presentSound: true,
     );
 
-    const details = NotificationDetails(
+    final details = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );

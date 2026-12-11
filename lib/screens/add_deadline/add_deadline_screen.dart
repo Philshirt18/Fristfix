@@ -14,6 +14,8 @@ import '../../widgets/signup_prompt_card.dart';
 import '../../widgets/recurrence_selector.dart';
 import '../../widgets/reminder_selector.dart';
 import '../../utils/date_utils.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n_extensions.dart';
 
 class AddDeadlineScreen extends StatefulWidget {
   final VoidCallback onComplete;
@@ -162,7 +164,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
           onPressed: _showConfirmation ? widget.onComplete : _prevStep,
         ),
         title: Text(
-            _showConfirmation ? 'Frist gespeichert' : 'Frist hinzufügen'),
+            _showConfirmation ? context.l10n.addDeadlineTitleSaved : context.l10n.addDeadlineTitleNew),
       ),
       body: _showConfirmation ? _buildConfirmation() : _buildStep(),
     );
@@ -188,7 +190,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
       padding: const EdgeInsets.all(20),
       children: [
         Text(
-          'Was möchtest du speichern?',
+          context.l10n.addDeadlineStep1Headline,
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.w800,
@@ -234,7 +236,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  type.label,
+                  type.label(context.l10n),
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -243,7 +245,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  type.description,
+                  type.description(context.l10n),
                   style: TextStyle(
                     fontSize: 13,
                     color: AppColors.mutedOf(context),
@@ -260,29 +262,29 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
 
   // --- Type-specific form customization ---
 
-  String get _nameLabel {
+  String _nameLabel(AppLocalizations l10n) {
     switch (_selectedType) {
       case DeadlineType.geburtstag:
-        return 'Name der Person';
+        return l10n.addDeadlineNameLabelBirthday;
       default:
-        return 'Name';
+        return l10n.addDeadlineNameLabelDefault;
     }
   }
 
-  String get _nameHint {
+  String _nameHint(AppLocalizations l10n) {
     switch (_selectedType) {
       case DeadlineType.kuendigungsfrist:
-        return 'z. B. Handyvertrag Vodafone';
+        return l10n.addDeadlineNameHintCancellation;
       case DeadlineType.ablaufdatum:
-        return 'z. B. Personalausweis, Reisepass';
+        return l10n.addDeadlineNameHintExpiry;
       case DeadlineType.termin:
-        return 'z. B. Steuerberater, Bürgeramt';
+        return l10n.addDeadlineNameHintAppointment;
       case DeadlineType.geburtstag:
-        return 'z. B. Mama, Max, Lisa';
+        return l10n.addDeadlineNameHintBirthday;
       case DeadlineType.eigeneErinnerung:
-        return 'z. B. Wohnung kündigen, Reifen wechseln';
+        return l10n.addDeadlineNameHintCustom;
       default:
-        return 'Name der Frist';
+        return l10n.addDeadlineNameHintDefault;
     }
   }
 
@@ -296,23 +298,23 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
     }
   }
 
-  String get _providerLabel {
+  String _providerLabel(AppLocalizations l10n) {
     switch (_selectedType) {
       case DeadlineType.ablaufdatum:
-        return 'Ausstellende Behörde (optional)';
+        return l10n.addDeadlineProviderLabelExpiry;
       default:
-        return 'Anbieter (optional)';
+        return l10n.addDeadlineProviderLabelDefault;
     }
   }
 
-  String get _providerHint {
+  String _providerHint(AppLocalizations l10n) {
     switch (_selectedType) {
       case DeadlineType.kuendigungsfrist:
-        return 'z. B. Vodafone, Allianz, E.ON';
+        return l10n.addDeadlineProviderHintCancellation;
       case DeadlineType.ablaufdatum:
-        return 'z. B. Bürgeramt, Landratsamt';
+        return l10n.addDeadlineProviderHintExpiry;
       default:
-        return 'z. B. Anbieter';
+        return l10n.addDeadlineProviderHintDefault;
     }
   }
 
@@ -320,46 +322,47 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
     return _selectedType == DeadlineType.kuendigungsfrist;
   }
 
-  String get _dateLabel {
+  String _dateLabel(AppLocalizations l10n) {
     switch (_selectedType) {
       case DeadlineType.kuendigungsfrist:
-        return 'Spätestes Kündigungsdatum';
+        return l10n.addDeadlineDateLabelCancellation;
       case DeadlineType.ablaufdatum:
-        return 'Ablaufdatum';
+        return l10n.addDeadlineDateLabelExpiry;
       case DeadlineType.termin:
-        return 'Datum des Termins';
+        return l10n.addDeadlineDateLabelAppointment;
       case DeadlineType.geburtstag:
-        return 'Geburtstag';
+        return l10n.addDeadlineDateLabelBirthday;
       case DeadlineType.eigeneErinnerung:
-        return 'Datum';
+        return l10n.addDeadlineDateLabelCustom;
       default:
-        return 'Relevantes Datum';
+        return l10n.addDeadlineDateLabelDefault;
     }
   }
 
-  String get _notesHint {
+  String _notesHint(AppLocalizations l10n) {
     switch (_selectedType) {
       case DeadlineType.kuendigungsfrist:
-        return 'z. B. Kundennummer, Tarif, Vertragsnummer';
+        return l10n.addDeadlineNotesHintCancellation;
       case DeadlineType.ablaufdatum:
-        return 'z. B. Ausweisnummer, Ausstellungsdatum';
+        return l10n.addDeadlineNotesHintExpiry;
       case DeadlineType.termin:
-        return 'z. B. Adresse, Unterlagen mitbringen';
+        return l10n.addDeadlineNotesHintAppointment;
       case DeadlineType.geburtstag:
-        return 'z. B. Geschenkidee, Alter';
+        return l10n.addDeadlineNotesHintBirthday;
       case DeadlineType.eigeneErinnerung:
-        return 'z. B. Details, Hinweise';
+        return l10n.addDeadlineNotesHintCustom;
       default:
-        return 'z. B. Notizen';
+        return l10n.addDeadlineNotesHintDefault;
     }
   }
 
   Widget _buildForm() {
+    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
         Text(
-          'Details eintragen',
+          l10n.addDeadlineFormHeadline,
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.w800,
@@ -368,7 +371,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
         ),
         const SizedBox(height: 24),
         Text(
-          _nameLabel,
+          _nameLabel(l10n),
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
@@ -379,14 +382,14 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
         TextField(
           controller: _nameController,
           decoration: InputDecoration(
-            hintText: _nameHint,
+            hintText: _nameHint(l10n),
           ),
           textInputAction: TextInputAction.next,
         ),
         const SizedBox(height: 20),
         if (_showProviderField) ...[
           Text(
-            _providerLabel,
+            _providerLabel(l10n),
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -397,7 +400,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
           TextField(
             controller: _providerController,
             decoration: InputDecoration(
-              hintText: _providerHint,
+              hintText: _providerHint(l10n),
             ),
             textInputAction: TextInputAction.next,
           ),
@@ -405,7 +408,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
         ],
         if (_showContractEndField) ...[
           Text(
-            'Vertragsende (optional)',
+            l10n.addDeadlineContractEndLabel,
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -415,13 +418,13 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
           const SizedBox(height: 8),
           _buildDatePicker(
             date: _contractEndDate,
-            hint: 'Datum wählen',
+            hint: l10n.addDeadlineDatePickHint,
             onPicked: (d) => setState(() => _contractEndDate = d),
           ),
           const SizedBox(height: 20),
         ],
         Text(
-          _dateLabel,
+          _dateLabel(l10n),
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
@@ -431,13 +434,13 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
         const SizedBox(height: 8),
         _buildDatePicker(
           date: _dueDate,
-          hint: 'Datum wählen',
+          hint: l10n.addDeadlineDatePickHint,
           onPicked: (d) => setState(() => _dueDate = d),
           isRequired: true,
         ),
         const SizedBox(height: 20),
         Text(
-          'Notiz (optional)',
+          l10n.addDeadlineNotesLabel,
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
@@ -448,19 +451,19 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
         TextField(
           controller: _notesController,
           decoration: InputDecoration(
-            hintText: _notesHint,
+            hintText: _notesHint(l10n),
           ),
           maxLines: 3,
           textInputAction: TextInputAction.done,
         ),
         const SizedBox(height: 32),
         PrimaryButton(
-          label: 'Weiter',
+          label: l10n.commonNext,
           onPressed: () {
             if (_nameController.text.isEmpty) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Bitte gib einen Namen ein.'),
+                SnackBar(
+                  content: Text(l10n.addDeadlineNameMissing),
                   behavior: SnackBarBehavior.floating,
                 ),
               );
@@ -468,8 +471,8 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
             }
             if (_dueDate == null) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Bitte wähle ein Datum aus.'),
+                SnackBar(
+                  content: Text(l10n.addDeadlineDateMissing),
                   behavior: SnackBarBehavior.floating,
                 ),
               );
@@ -496,7 +499,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
           initialDate: date ?? DateTime.now(),
           firstDate: DateTime(2020),
           lastDate: DateTime(2040),
-          locale: const Locale('de', 'DE'),
+          locale: Localizations.localeOf(context),
         );
         if (picked != null) onPicked(picked);
       },
@@ -534,11 +537,12 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
 
   /// Step 2: Recurrence + Reminders combined on one screen.
   Widget _buildRecurrenceAndReminders() {
+    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
         Text(
-          'Wiederholung & Erinnerungen',
+          l10n.addDeadlineRecurrenceHeadline,
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.w800,
@@ -547,7 +551,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Stelle ein, wie oft die Frist wiederkehrt und wann wir dich erinnern sollen.',
+          l10n.addDeadlineRecurrenceSubtitle,
           style: TextStyle(
             fontSize: 15,
             color: AppColors.mutedOf(context),
@@ -577,7 +581,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
 
         const SizedBox(height: 32),
         PrimaryButton(
-          label: 'Weiter zur Übersicht',
+          label: l10n.addDeadlineNextToSummary,
           onPressed: _nextStep,
         ),
         const SizedBox(height: 40),
@@ -587,11 +591,12 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
 
   /// Step 3: Summary before saving.
   Widget _buildSummary() {
+    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
         Text(
-          'Zusammenfassung',
+          l10n.addDeadlineSummaryHeadline,
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.w800,
@@ -603,20 +608,20 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _summaryRow('Name', _nameController.text),
+              _summaryRow(l10n.addDeadlineSummaryName, _nameController.text),
               if (_providerController.text.isNotEmpty)
-                _summaryRow('Anbieter', _providerController.text),
+                _summaryRow(l10n.addDeadlineSummaryProvider, _providerController.text),
               if (_dueDate != null)
-                _summaryRow('Datum', AppDateUtils.formatDate(_dueDate!)),
+                _summaryRow(l10n.addDeadlineSummaryDate, AppDateUtils.formatDate(_dueDate!)),
               if (_selectedType != null)
-                _summaryRow('Typ', _selectedType!.label),
-              _summaryRow('Wiederholung', _recurrenceLabel),
+                _summaryRow(l10n.addDeadlineSummaryType, _selectedType!.label(l10n)),
+              _summaryRow(l10n.addDeadlineSummaryRecurrence, _recurrenceLabel(l10n)),
               _summaryRow(
-                'Erinnerungen',
+                l10n.addDeadlineSummaryReminders,
                 _selectedFlexibleReminders.isEmpty
-                    ? 'Keine'
+                    ? l10n.commonNone
                     : _selectedFlexibleReminders
-                        .map((r) => r.label)
+                        .map((r) => r.label(l10n))
                         .join(', '),
               ),
             ],
@@ -624,7 +629,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
         ),
         const SizedBox(height: 32),
         PrimaryButton(
-          label: 'Frist speichern',
+          label: l10n.addDeadlineSave,
           onPressed: _saveDeadline,
         ),
         const SizedBox(height: 12),
@@ -633,7 +638,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
           height: 56,
           child: OutlinedButton(
             onPressed: _prevStep,
-            child: const Text('Zurück'),
+            child: Text(l10n.commonBack),
           ),
         ),
         const SizedBox(height: 40),
@@ -641,12 +646,12 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
     );
   }
 
-  String get _recurrenceLabel {
-    if (_recurrence == RecurrenceType.none) return 'Einmalig';
+  String _recurrenceLabel(AppLocalizations l10n) {
+    if (_recurrence == RecurrenceType.none) return l10n.recurrenceOnce;
     if (_recurrence == RecurrenceType.custom && _customRecurrence != null) {
-      return _customRecurrence!.label;
+      return _customRecurrence!.label(l10n);
     }
-    return _recurrence.label;
+    return _recurrence.label(l10n);
   }
 
   Widget _summaryRow(String label, String value) {
@@ -682,6 +687,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
 
   Widget _buildConfirmation() {
     final appState = context.watch<AppStateProvider>();
+    final l10n = context.l10n;
 
     return ListView(
       padding: const EdgeInsets.all(20),
@@ -702,7 +708,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
         ),
         const SizedBox(height: 24),
         Text(
-          'Frist gespeichert',
+          l10n.addDeadlineTitleSaved,
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.w800,
@@ -712,8 +718,8 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
         const SizedBox(height: 8),
         Text(
           _recurrence != RecurrenceType.none
-              ? 'Wiederkehrende Frist gespeichert. Wir erinnern dich rechtzeitig.'
-              : 'Wir erinnern dich rechtzeitig.',
+              ? l10n.addDeadlineSavedRecurringSubtitle
+              : l10n.addDeadlineSavedSubtitle,
           style: TextStyle(
             fontSize: 15,
             color: AppColors.mutedOf(context),
@@ -735,7 +741,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
               if (_dueDate != null) ...[
                 const SizedBox(height: 8),
                 Text(
-                  'Datum: ${AppDateUtils.formatDate(_dueDate!)}',
+                  '${l10n.addDeadlineSummaryDate}: ${AppDateUtils.formatDate(_dueDate!)}',
                   style: TextStyle(
                     fontSize: 14,
                     color: AppColors.mutedOf(context),
@@ -749,7 +755,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
                     Icon(Icons.repeat, size: 14, color: AppColors.primaryOf(context)),
                     const SizedBox(width: 4),
                     Text(
-                      _recurrenceLabel,
+                      _recurrenceLabel(l10n),
                       style: TextStyle(
                         fontSize: 14,
                         color: AppColors.primaryOf(context),
@@ -762,7 +768,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
               if (_selectedFlexibleReminders.isNotEmpty) ...[
                 const SizedBox(height: 4),
                 Text(
-                  'Erinnerungen: ${_selectedFlexibleReminders.map((r) => r.label).join(', ')}',
+                  '${l10n.addDeadlineSummaryReminders}: ${_selectedFlexibleReminders.map((r) => r.label(l10n)).join(', ')}',
                   style: TextStyle(
                     fontSize: 14,
                     color: AppColors.mutedOf(context),
@@ -787,7 +793,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
 
         const SizedBox(height: 32),
         PrimaryButton(
-          label: 'Weitere Frist hinzufügen',
+          label: l10n.addDeadlineAddAnother,
           onPressed: _resetForm,
         ),
         const SizedBox(height: 12),
@@ -796,7 +802,7 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
           height: 56,
           child: OutlinedButton(
             onPressed: widget.onComplete,
-            child: const Text('Zur Übersicht'),
+            child: Text(l10n.onboardingTrustToOverview),
           ),
         ),
         const SizedBox(height: 24),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme/app_colors.dart';
+import '../../../l10n/l10n_extensions.dart';
 
 class LegalOverviewScreen extends StatelessWidget {
   final VoidCallback onBack;
@@ -17,16 +18,17 @@ class LegalOverviewScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: onBack),
-        title: const Text('Rechtliches'),
+        title: Text(l10n.legalOverviewTitle),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
           Text(
-            'Hier findest du alle rechtlichen Informationen zu FristFix.',
+            l10n.legalOverviewIntro,
             style: TextStyle(fontSize: 14, color: AppColors.mutedOf(context), height: 1.5),
           ),
           const SizedBox(height: 8),
@@ -37,15 +39,15 @@ class LegalOverviewScreen extends StatelessWidget {
               border: Border.all(color: AppColors.dividerOf(context)),
             ),
             child: Text(
-              'FristFix ist eine organisatorische Erinnerungs- und Planungshilfe. Die Verantwortung für die Richtigkeit, Prüfung und Einhaltung von Fristen liegt beim Nutzer.',
+              l10n.legalOverviewDisclaimer,
               style: TextStyle(fontSize: 12, color: AppColors.mutedOf(context), height: 1.5),
             ),
           ),
           const SizedBox(height: 20),
-          _item(context, Icons.info_outline, 'Impressum', 'Anbieterkennzeichnung', onOpenImprint),
-          _item(context, Icons.lock_outlined, 'Datenschutz', 'Wie FristFix mit deinen Daten umgeht', onOpenPrivacy),
-          _item(context, Icons.article_outlined, 'AGB', 'Nutzungsbedingungen', onOpenTerms),
-          _item(context, Icons.source_outlined, 'Lizenzen', 'Open-Source-Lizenzen', () {
+          _item(context, Icons.info_outline, l10n.legalOverviewImprint, l10n.legalOverviewImprintSubtitle, onOpenImprint),
+          _item(context, Icons.lock_outlined, l10n.legalOverviewPrivacy, l10n.legalOverviewPrivacySubtitle, onOpenPrivacy),
+          _item(context, Icons.article_outlined, l10n.legalOverviewTerms, l10n.legalOverviewTermsSubtitle, onOpenTerms),
+          _item(context, Icons.source_outlined, l10n.legalOverviewLicenses, l10n.legalOverviewLicensesSubtitle, () {
             showLicensePage(context: context, applicationName: 'FristFix', applicationVersion: '1.0.0');
           }),
           const SizedBox(height: 40),

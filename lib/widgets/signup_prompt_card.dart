@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
+import '../l10n/l10n_extensions.dart';
 import 'app_card.dart';
 
 class SignupPromptCard extends StatelessWidget {
@@ -14,6 +15,7 @@ class SignupPromptCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AppCard(
       borderColor: AppColors.primaryOf(context).withValues(alpha: 0.3),
       child: Column(
@@ -33,7 +35,7 @@ class SignupPromptCard extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'Fristen kostenlos sichern',
+                  l10n.signupPromptTitle,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -45,26 +47,26 @@ class SignupPromptCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Du hast 3 wichtige Fristen gespeichert. Erstelle ein kostenloses Konto, damit deine Fristen beim Gerätewechsel erhalten bleiben.',
+            l10n.signupPromptBody(3),
             style: TextStyle(fontSize: 14, color: AppColors.mutedOf(context), height: 1.5),
           ),
           const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
             height: 48,
-            child: ElevatedButton(onPressed: onSignup, child: const Text('Kostenlos sichern')),
+            child: ElevatedButton(onPressed: onSignup, child: Text(l10n.signupPromptButton)),
           ),
           const SizedBox(height: 8),
           SizedBox(
             width: double.infinity,
             child: TextButton(
               onPressed: onDismiss,
-              child: Text('Später', style: TextStyle(color: AppColors.mutedOf(context))),
+              child: Text(l10n.commonLater, style: TextStyle(color: AppColors.mutedOf(context))),
             ),
           ),
           const SizedBox(height: 4),
           Text(
-            'Ohne Konto bleiben deine Fristen nur auf diesem Gerät gespeichert.',
+            l10n.signupPromptLocalHint,
             style: TextStyle(fontSize: 12, color: AppColors.mutedOf(context), height: 1.4),
             textAlign: TextAlign.center,
           ),

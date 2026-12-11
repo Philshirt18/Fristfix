@@ -7,6 +7,8 @@ import '../../models/deadline.dart';
 import '../../models/deadline_status.dart';
 import '../../widgets/deadline_card.dart';
 import '../../widgets/fade_slide_in.dart';
+import '../../utils/locale_utils.dart';
+import '../../l10n/l10n_extensions.dart';
 
 /// Fristenkalender – Monatsübersicht für gespeicherte Fristen.
 /// Zeigt nur Fristen aus dem lokalen State, kein Netzwerkzugriff nötig.
@@ -45,7 +47,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Fristenkalender'),
+        title: Text(context.l10n.calendarTitle),
         actions: [
           IconButton(icon: const Icon(Icons.settings_outlined), onPressed: widget.onOpenSettings),
         ],
@@ -56,7 +58,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              'Deine gespeicherten Fristen im Monatsüberblick.',
+              context.l10n.calendarSubtitle,
               style: TextStyle(fontSize: 13, color: AppColors.mutedOf(context)),
             ),
           ),
@@ -80,7 +82,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               setState(() => _focusedDay = focusedDay);
             },
             eventLoader: (day) => _getDeadlinesForDay(day, deadlines),
-            locale: 'de_DE',
+            locale: fullLocaleTag(Localizations.localeOf(context).languageCode),
             startingDayOfWeek: StartingDayOfWeek.monday,
             rowHeight: 44,
             headerStyle: HeaderStyle(
@@ -160,7 +162,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Text(
-          'Alles ruhig in diesem Monat.\nHier erscheinen deine gespeicherten Fristen.',
+          context.l10n.calendarMonthEmpty,
           style: TextStyle(fontSize: 14, color: AppColors.mutedOf(context), height: 1.5),
           textAlign: TextAlign.center,
         ),
@@ -172,7 +174,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   Widget _buildDayEmpty(BuildContext context) {
     return Center(
       child: Text(
-        'Keine Fristen an diesem Tag.',
+        context.l10n.calendarDayEmpty,
         style: TextStyle(fontSize: 14, color: AppColors.mutedOf(context)),
       ),
     );
@@ -181,7 +183,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   // --- Fristenliste für ausgewählten Tag ---
   Widget _buildDayList(BuildContext context, List<Deadline> deadlines) {
     final count = deadlines.length;
-    final headline = count == 1 ? '1 Frist an diesem Tag' : '$count Fristen an diesem Tag';
+    final headline = context.l10n.calendarDayCount(count);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),

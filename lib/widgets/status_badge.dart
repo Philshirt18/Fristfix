@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/deadline_status.dart';
 import '../theme/app_colors.dart';
+import '../l10n/l10n_extensions.dart';
 
 class StatusBadge extends StatelessWidget {
   final DeadlineStatus status;
@@ -10,9 +11,10 @@ class StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = _colorFor(context, status);
+    final label = status.label(context.l10n);
 
     return Semantics(
-      label: status.label,
+      label: label,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
@@ -20,7 +22,7 @@ class StatusBadge extends StatelessWidget {
           borderRadius: BorderRadius.circular(999),
         ),
         child: Text(
-          status.label,
+          label,
           style: TextStyle(
             color: color,
             fontSize: 12,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../l10n/app_localizations.dart';
 
 /// Manages theme mode (system/light/dark) with persistence.
 class ThemeProvider extends ChangeNotifier {
@@ -41,14 +42,14 @@ class ThemeProvider extends ChangeNotifier {
     }
   }
 
-  String get themeModeLabel {
+  String themeModeLabel(AppLocalizations l10n) {
     switch (_themeMode) {
       case ThemeMode.system:
-        return 'System';
+        return l10n.settingsThemeSystem;
       case ThemeMode.light:
-        return 'Hell';
+        return l10n.settingsThemeLight;
       case ThemeMode.dark:
-        return 'Dunkel';
+        return l10n.settingsThemeDark;
     }
   }
 }

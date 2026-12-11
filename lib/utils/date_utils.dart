@@ -1,14 +1,16 @@
 import 'package:intl/intl.dart';
+import '../l10n/app_localizations.dart';
+import 'locale_utils.dart';
 
 class AppDateUtils {
   AppDateUtils._();
 
   static final DateFormat _dateFormat = DateFormat('dd.MM.yyyy');
-  static final DateFormat _monthYear = DateFormat('MMMM yyyy', 'de_DE');
 
   static String formatDate(DateTime date) => _dateFormat.format(date);
 
-  static String formatMonthYear(DateTime date) => _monthYear.format(date);
+  static String formatMonthYear(DateTime date, String languageCode) =>
+      DateFormat('MMMM yyyy', fullLocaleTag(languageCode)).format(date);
 
   static int daysUntil(DateTime date) {
     final now = DateTime.now();
@@ -17,24 +19,23 @@ class AppDateUtils {
     return target.difference(today).inDays;
   }
 
-  static String daysRemainingText(DateTime date) {
+  static String daysRemainingText(DateTime date, AppLocalizations l10n) {
     final days = daysUntil(date);
-    if (days < 0) return 'Vor ${-days} Tagen fällig';
-    if (days == 0) return 'Heute fällig';
-    if (days == 1) return 'Noch 1 Tag';
-    return 'Noch $days Tage';
+    if (days < 0) return l10n.daysRemainingOverdue(-days);
+    if (days == 0) return l10n.daysRemainingToday;
+    return l10n.daysRemainingFuture(days);
   }
 
-  static String reminderText(List<int> reminders) {
-    if (reminders.isEmpty) return 'Keine Erinnerungen';
+  static String reminderText(List<int> reminders, AppLocalizations l10n) {
+    if (reminders.isEmpty) return l10n.remindersNone;
     final sorted = [...reminders]..sort((a, b) => b.compareTo(a));
     final parts = sorted.map((d) {
       if (d >= 30 && d % 30 == 0) {
         final months = d ~/ 30;
-        return months == 1 ? '1 Monat' : '$months Monate';
+        return '$months ${l10n.recurrenceUnitMonths(months)}';
       }
-      return '$d Tage';
+      return '$d ${l10n.recurrenceUnitDays(d)}';
     });
-    return '${parts.join(' / ')} vorher';
+    return l10n.remindersSummary(parts.join(' / '));
   }
 }

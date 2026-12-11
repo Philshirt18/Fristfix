@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
+import '../l10n/l10n_extensions.dart';
 
 class NotificationPrePrompt extends StatelessWidget {
   final VoidCallback onAllow;
@@ -52,7 +53,7 @@ class NotificationPrePrompt extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              'Rechtzeitig erinnert werden',
+              context.l10n.notificationPrePromptHeadline,
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
@@ -62,7 +63,7 @@ class NotificationPrePrompt extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'FristFix nutzt Benachrichtigungen, damit du wichtige Fristen nicht verpasst.',
+              context.l10n.notificationPrePromptBody,
               style: TextStyle(
                 fontSize: 15,
                 color: AppColors.mutedOf(context),
@@ -72,7 +73,7 @@ class NotificationPrePrompt extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Du kannst Benachrichtigungen jederzeit in den Systemeinstellungen ändern.',
+              context.l10n.notificationPrePromptHint,
               style: TextStyle(
                 fontSize: 13,
                 color: AppColors.mutedOf(context),
@@ -85,7 +86,7 @@ class NotificationPrePrompt extends StatelessWidget {
               height: 56,
               child: ElevatedButton(
                 onPressed: onAllow,
-                child: const Text('Benachrichtigungen erlauben'),
+                child: Text(context.l10n.notificationPrePromptAllow),
               ),
             ),
             const SizedBox(height: 12),
@@ -94,7 +95,7 @@ class NotificationPrePrompt extends StatelessWidget {
               child: TextButton(
                 onPressed: onDismiss,
                 child: Text(
-                  'Später',
+                  context.l10n.commonLater,
                   style: TextStyle(color: AppColors.mutedOf(context)),
                 ),
               ),

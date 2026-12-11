@@ -4,6 +4,7 @@ import 'deadline_type.dart';
 import 'deadline_status.dart';
 import 'recurrence.dart';
 import 'reminder.dart';
+import '../l10n/app_localizations.dart';
 
 class Deadline {
   final String id;
@@ -143,24 +144,23 @@ class Deadline {
     return due.difference(today).inDays;
   }
 
-  String get daysRemainingText {
+  String daysRemainingText(AppLocalizations l10n) {
     final days = daysRemaining;
-    if (days < 0) return 'Vor ${-days} Tagen fällig';
-    if (days == 0) return 'Heute fällig';
-    if (days == 1) return 'Noch 1 Tag';
-    return 'Noch $days Tage';
+    if (days < 0) return l10n.daysRemainingOverdue(-days);
+    if (days == 0) return l10n.daysRemainingToday;
+    return l10n.daysRemainingFuture(days);
   }
 
   /// Whether this deadline has recurrence configured.
   bool get isRecurring => recurrence != RecurrenceType.none;
 
   /// Human-readable recurrence label.
-  String get recurrenceLabel {
-    if (!isRecurring) return 'Einmalig';
+  String recurrenceLabel(AppLocalizations l10n) {
+    if (!isRecurring) return l10n.recurrenceOnce;
     if (recurrence == RecurrenceType.custom && customRecurrence != null) {
-      return customRecurrence!.label;
+      return customRecurrence!.label(l10n);
     }
-    return recurrence.label;
+    return recurrence.label(l10n);
   }
 
   /// Get all effective reminders (combining legacy and flexible).

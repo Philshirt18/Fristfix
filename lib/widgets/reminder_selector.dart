@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import '../models/reminder.dart';
 import '../theme/app_colors.dart';
+import '../l10n/l10n_extensions.dart';
 
 /// Preset reminder options for the UI.
-class _ReminderPreset {
-  final Reminder reminder;
-  final String label;
-
-  const _ReminderPreset({
-    required this.reminder,
-    required this.label,
-  });
-}
+final List<Reminder> _presets = [
+  Reminder.fromDaysBefore(90),
+  Reminder.fromDaysBefore(30),
+  Reminder.fromDaysBefore(7),
+  Reminder.fromDaysBefore(3),
+  Reminder.fromDaysBefore(1),
+  const Reminder.relative(120), // 2 hours
+  const Reminder.relative(60), // 1 hour
+  const Reminder.relative(30), // 30 minutes
+];
 
 /// Widget for selecting reminders for a deadline.
 /// Users can select any number of reminders from the presets.
@@ -25,48 +27,13 @@ class ReminderSelector extends StatelessWidget {
     required this.onChanged,
   });
 
-  static final List<_ReminderPreset> _presets = [
-    _ReminderPreset(
-      reminder: Reminder.fromDaysBefore(90),
-      label: '3 Monate vorher',
-    ),
-    _ReminderPreset(
-      reminder: Reminder.fromDaysBefore(30),
-      label: '1 Monat vorher',
-    ),
-    _ReminderPreset(
-      reminder: Reminder.fromDaysBefore(7),
-      label: '7 Tage vorher',
-    ),
-    _ReminderPreset(
-      reminder: Reminder.fromDaysBefore(3),
-      label: '3 Tage vorher',
-    ),
-    _ReminderPreset(
-      reminder: Reminder.fromDaysBefore(1),
-      label: '1 Tag vorher',
-    ),
-    _ReminderPreset(
-      reminder: const Reminder.relative(120), // 2 hours
-      label: '2 Stunden vorher',
-    ),
-    _ReminderPreset(
-      reminder: const Reminder.relative(60), // 1 hour
-      label: '1 Stunde vorher',
-    ),
-    _ReminderPreset(
-      reminder: const Reminder.relative(30), // 30 minutes
-      label: '30 Minuten vorher',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Erinnerungen',
+          context.l10n.deadlineDetailsReminders,
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
@@ -75,25 +42,25 @@ class ReminderSelector extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'Wähle beliebig viele Erinnerungen.',
+          context.l10n.remindersSelectAny,
           style: TextStyle(
             fontSize: 13,
             color: AppColors.mutedOf(context),
           ),
         ),
         const SizedBox(height: 12),
-        ..._presets.map((preset) => _buildPresetOption(context, preset)),
+        ..._presets.map((reminder) => _buildPresetOption(context, reminder)),
       ],
     );
   }
 
-  Widget _buildPresetOption(BuildContext context, _ReminderPreset preset) {
-    final isSelected = selectedReminders.contains(preset.reminder);
+  Widget _buildPresetOption(BuildContext context, Reminder reminder) {
+    final isSelected = selectedReminders.contains(reminder);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: InkWell(
-        onTap: () => _toggleReminder(preset.reminder),
+        onTap: () => _toggleReminder(reminder),
         borderRadius: BorderRadius.circular(12),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -122,7 +89,7 @@ class ReminderSelector extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  preset.label,
+                  reminder.label(context.l10n),
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,

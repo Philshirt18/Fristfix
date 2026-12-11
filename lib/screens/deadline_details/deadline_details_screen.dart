@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../theme/app_colors.dart';
 import '../../models/deadline.dart';
+import '../../models/deadline_type.dart';
+import '../../models/deadline_category.dart';
 import '../../providers/deadline_provider.dart';
 import '../../utils/date_utils.dart';
 import '../../widgets/status_badge.dart';
 import '../../widgets/app_card.dart';
 import '../../widgets/primary_button.dart';
 import '../../utils/calendar_export_utils.dart';
+import '../../l10n/l10n_extensions.dart';
 
 class DeadlineDetailsScreen extends StatelessWidget {
   final String deadlineId;
@@ -25,6 +28,7 @@ class DeadlineDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<DeadlineProvider>(
       builder: (context, provider, _) {
+        final l10n = context.l10n;
         final deadline = provider.deadlines
             .where((d) => d.id == deadlineId)
             .firstOrNull;
@@ -37,8 +41,8 @@ class DeadlineDetailsScreen extends StatelessWidget {
                 onPressed: onBack,
               ),
             ),
-            body: const Center(
-              child: Text('Frist nicht gefunden.'),
+            body: Center(
+              child: Text(l10n.deadlineDetailsNotFound),
             ),
           );
         }
@@ -49,7 +53,7 @@ class DeadlineDetailsScreen extends StatelessWidget {
               icon: const Icon(Icons.arrow_back),
               onPressed: onBack,
             ),
-            title: const Text('Fristdetails'),
+            title: Text(l10n.deadlineDetailsTitle),
           ),
           body: ListView(
             padding: const EdgeInsets.all(20),
@@ -81,7 +85,7 @@ class DeadlineDetailsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      deadline.type.label,
+                      deadline.type.label(l10n),
                       style: TextStyle(
                         fontSize: 14,
                         color: AppColors.mutedOf(context),
@@ -98,7 +102,7 @@ class DeadlineDetailsScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      deadline.daysRemainingText,
+                      deadline.daysRemainingText(l10n),
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -117,7 +121,8 @@ class DeadlineDetailsScreen extends StatelessWidget {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'Wir erinnern dich ${AppDateUtils.reminderText(deadline.reminders)}.',
+                              l10n.deadlineDetailsRemindersIntro(
+                                  AppDateUtils.reminderText(deadline.reminders, l10n)),
                               style: TextStyle(
                                 fontSize: 13,
                                 color: AppColors.mutedOf(context),
@@ -138,7 +143,7 @@ class DeadlineDetailsScreen extends StatelessWidget {
                 _buildInfoCard(
                   context,
                   icon: Icons.business_outlined,
-                  label: 'Anbieter',
+                  label: l10n.deadlineDetailsProvider,
                   value: deadline.provider!,
                 ),
                 const SizedBox(height: 12),
@@ -148,7 +153,7 @@ class DeadlineDetailsScreen extends StatelessWidget {
                 _buildInfoCard(
                   context,
                   icon: Icons.event_outlined,
-                  label: 'Vertragsende',
+                  label: l10n.deadlineDetailsContractEnd,
                   value: AppDateUtils.formatDate(deadline.contractEndDate!),
                 ),
                 const SizedBox(height: 12),
@@ -157,8 +162,8 @@ class DeadlineDetailsScreen extends StatelessWidget {
               _buildInfoCard(
                 context,
                 icon: deadline.category.icon,
-                label: 'Kategorie',
-                value: deadline.category.label,
+                label: l10n.deadlineDetailsCategory,
+                value: deadline.category.label(l10n),
                 iconColor: deadline.category.color,
               ),
               const SizedBox(height: 12),
@@ -168,7 +173,7 @@ class DeadlineDetailsScreen extends StatelessWidget {
                 _buildInfoCard(
                   context,
                   icon: Icons.note_outlined,
-                  label: 'Notiz',
+                  label: l10n.deadlineDetailsNotes,
                   value: deadline.notes!,
                 ),
                 const SizedBox(height: 12),
@@ -177,10 +182,12 @@ class DeadlineDetailsScreen extends StatelessWidget {
               _buildInfoCard(
                 context,
                 icon: Icons.notifications_outlined,
-                label: 'Erinnerungen',
+                label: l10n.deadlineDetailsReminders,
                 value: deadline.reminders.isEmpty
-                    ? 'Keine Erinnerungen'
-                    : '${deadline.reminders.length} aktiv – ${AppDateUtils.reminderText(deadline.reminders)}',
+                    ? l10n.deadlineDetailsRemindersNone
+                    : l10n.deadlineDetailsRemindersActive(
+                        deadline.reminders.length,
+                        AppDateUtils.reminderText(deadline.reminders, l10n)),
               ),
 
               // Recurrence info
@@ -189,8 +196,8 @@ class DeadlineDetailsScreen extends StatelessWidget {
                 _buildInfoCard(
                   context,
                   icon: Icons.repeat,
-                  label: 'Wiederholung',
-                  value: deadline.recurrenceLabel,
+                  label: l10n.deadlineDetailsRecurrence,
+                  value: deadline.recurrenceLabel(l10n),
                 ),
               ],
 
@@ -200,16 +207,16 @@ class DeadlineDetailsScreen extends StatelessWidget {
               if (!deadline.isCompleted)
                 PrimaryButton(
                   label: deadline.isRecurring
-                      ? 'Erledigt – nächste Frist erstellen'
-                      : 'Als erledigt markieren',
+                      ? l10n.deadlineDetailsMarkDoneRecurring
+                      : l10n.deadlineDetailsMarkDone,
                   onPressed: () {
                     provider.markAsCompleted(deadline.id);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
                           deadline.isRecurring
-                              ? 'Erledigt. Nächste Frist wurde erstellt.'
-                              : 'Erledigt. Diese Frist wurde archiviert.',
+                              ? l10n.snackbarCompletedRecurring
+                              : l10n.snackbarCompletedArchived,
                         ),
                         behavior: SnackBarBehavior.floating,
                       ),
@@ -227,13 +234,13 @@ class DeadlineDetailsScreen extends StatelessWidget {
                     onPressed: () {
                       provider.stopRecurrence(deadline.id);
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Wiederholung beendet.'),
+                        SnackBar(
+                          content: Text(l10n.deadlineDetailsStopRecurrenceSnackbar),
                           behavior: SnackBarBehavior.floating,
                         ),
                       );
                     },
-                    child: const Text('Wiederholung beenden'),
+                    child: Text(l10n.deadlineDetailsStopRecurrence),
                   ),
                 ),
               ],
@@ -245,7 +252,7 @@ class DeadlineDetailsScreen extends StatelessWidget {
                 height: 56,
                 child: OutlinedButton(
                   onPressed: () => onEdit(deadline),
-                  child: const Text('Bearbeiten'),
+                  child: Text(l10n.deadlineDetailsEdit),
                 ),
               ),
               const SizedBox(height: 12),
@@ -256,7 +263,7 @@ class DeadlineDetailsScreen extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: () => _addToCalendar(context, deadline),
                   icon: const Icon(Icons.calendar_month_outlined, size: 20),
-                  label: const Text('Zum Kalender hinzufügen'),
+                  label: Text(l10n.deadlineDetailsAddToCalendar),
                 ),
               ),
               const SizedBox(height: 12),
@@ -267,14 +274,14 @@ class DeadlineDetailsScreen extends StatelessWidget {
                   onPressed: () {
                     provider.archiveDeadline(deadline.id);
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Frist archiviert.'),
+                      SnackBar(
+                        content: Text(l10n.deadlineDetailsArchivedSnackbar),
                         behavior: SnackBarBehavior.floating,
                       ),
                     );
                     onBack();
                   },
-                  child: const Text('Archivieren'),
+                  child: Text(l10n.deadlineDetailsArchive),
                 ),
               ),
 
@@ -283,7 +290,7 @@ class DeadlineDetailsScreen extends StatelessWidget {
                 child: TextButton(
                   onPressed: () => _showDeleteDialog(context, provider, deadline),
                   child: Text(
-                    'Löschen',
+                    l10n.deadlineDetailsDelete,
                     style: TextStyle(
                       color: AppColors.criticalOf(context),
                       fontSize: 14,
@@ -307,7 +314,7 @@ class DeadlineDetailsScreen extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Bitte prüfe wichtige Fristen immer anhand deiner Originalunterlagen. FristFix hilft dir beim Erinnern, ersetzt aber keine rechtliche oder vertragliche Prüfung.',
+                        l10n.deadlineDetailsDisclaimer,
                         style: TextStyle(
                           fontSize: 13,
                           color: AppColors.primaryOf(context),
@@ -368,25 +375,24 @@ class DeadlineDetailsScreen extends StatelessWidget {
   }
 
   Future<void> _addToCalendar(BuildContext context, Deadline deadline) async {
+    final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     try {
-      final added = await CalendarExportUtils.addToDeviceCalendar(deadline);
+      final added = await CalendarExportUtils.addToDeviceCalendar(deadline, l10n);
       messenger.showSnackBar(
         SnackBar(
           content: Text(
             added
-                ? 'Frist wurde zum Kalender hinzugefügt.'
-                : 'Kalender-Export wurde abgebrochen.',
+                ? l10n.calendarExportAdded
+                : l10n.calendarExportCancelled,
           ),
           behavior: SnackBarBehavior.floating,
         ),
       );
     } catch (_) {
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Kalender-Export wird auf diesem Gerät nicht unterstützt.',
-          ),
+        SnackBar(
+          content: Text(l10n.calendarExportUnsupported),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -395,16 +401,16 @@ class DeadlineDetailsScreen extends StatelessWidget {
 
   void _showDeleteDialog(
       BuildContext context, DeadlineProvider provider, Deadline deadline) {
+    final l10n = context.l10n;
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Frist löschen?'),
-        content: const Text(
-            'Diese Frist wird unwiderruflich gelöscht.'),
+        title: Text(l10n.deadlineDetailsDeleteDialogTitle),
+        content: Text(l10n.deadlineDetailsDeleteDialogBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Abbrechen'),
+            child: Text(l10n.commonCancel),
           ),
           TextButton(
             onPressed: () {
@@ -413,7 +419,7 @@ class DeadlineDetailsScreen extends StatelessWidget {
               onBack();
             },
             child: Text(
-              'Löschen',
+              l10n.deadlineDetailsDelete,
               style: TextStyle(color: AppColors.criticalOf(ctx)),
             ),
           ),

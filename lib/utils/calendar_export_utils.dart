@@ -1,19 +1,22 @@
 import 'package:add_2_calendar/add_2_calendar.dart';
 import '../models/deadline.dart';
+import '../models/deadline_type.dart';
+import '../l10n/app_localizations.dart';
 
 /// Exports a [Deadline] to the device's native calendar app.
 class CalendarExportUtils {
-  static Future<bool> addToDeviceCalendar(Deadline deadline) {
+  static Future<bool> addToDeviceCalendar(
+      Deadline deadline, AppLocalizations l10n) {
     final dueDate = deadline.effectiveDueDate;
     final startDate = DateTime(dueDate.year, dueDate.month, dueDate.day);
 
     final descriptionParts = <String>[
-      deadline.type.label,
+      deadline.type.label(l10n),
       if (deadline.provider != null && deadline.provider!.isNotEmpty)
-        'Anbieter: ${deadline.provider}',
+        l10n.calendarExportDescriptionProvider(deadline.provider!),
       if (deadline.notes != null && deadline.notes!.isNotEmpty)
         deadline.notes!,
-      'Erinnerung von FristFix',
+      l10n.calendarExportDescriptionFooter,
     ];
 
     final event = Event(

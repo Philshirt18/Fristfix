@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/deadline.dart';
 import '../models/deadline_status.dart';
+import '../models/deadline_type.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../utils/date_utils.dart';
+import '../l10n/l10n_extensions.dart';
 import 'status_badge.dart';
 import 'app_card.dart';
 
@@ -57,7 +59,7 @@ class DeadlineCard extends StatelessWidget {
           Icon(Icons.check_circle, color: AppColors.successOf(context)),
           const SizedBox(width: 8),
           Text(
-            'Erledigt',
+            context.l10n.statusErledigt,
             style: TextStyle(
               color: AppColors.successOf(context),
               fontWeight: FontWeight.w700,
@@ -123,7 +125,7 @@ class DeadlineCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${deadline.type.label}: ${AppDateUtils.formatDate(deadline.dueDate)}',
+                  '${deadline.type.label(context.l10n)}: ${AppDateUtils.formatDate(deadline.dueDate)}',
                   style: TextStyle(
                     fontSize: 13,
                     color: AppColors.mutedOf(context),
@@ -133,7 +135,7 @@ class DeadlineCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      deadline.daysRemainingText,
+                      deadline.daysRemainingText(context.l10n),
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -149,7 +151,7 @@ class DeadlineCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 3),
                       Text(
-                        deadline.recurrenceLabel,
+                        deadline.recurrenceLabel(context.l10n),
                         style: TextStyle(
                           fontSize: 12,
                           color: AppColors.primaryOf(context),
