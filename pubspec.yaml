@@ -12,6 +12,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
   shared_preferences: ^2.3.4
   uuid: ^4.5.1
   intl: ^0.20.2
@@ -26,10 +27,10 @@ dependencies:
   flutter_local_notifications: ^18.0.1
   timezone: ^0.10.0
   flutter_timezone: ^4.1.1
-  purchases_flutter: ^8.6.0
   table_calendar: ^3.2.0
   url_launcher: ^6.3.1
   workmanager: ^0.9.0+3
+  add_2_calendar: ^3.1.1
 
 dev_dependencies:
   flutter_test:

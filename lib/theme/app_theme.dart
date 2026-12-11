@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 class AppTheme {
@@ -10,6 +11,15 @@ class AppTheme {
   static const double chipRadius = 999;
   static const double buttonHeight = 54;
 
+  /// App-wide typeface. Applied via [textTheme] so every inline TextStyle
+  /// (which merges against the ambient DefaultTextStyle) inherits it.
+  static TextTheme _textTheme(Color bodyColor) {
+    return GoogleFonts.plusJakartaSansTextTheme().apply(
+      bodyColor: bodyColor,
+      displayColor: bodyColor,
+    );
+  }
+
   // ─── Light Theme ───
 
   static ThemeData get lightTheme {
@@ -17,6 +27,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: AppColors.background,
+      textTheme: _textTheme(AppColors.textDark),
       colorScheme: ColorScheme.light(
         primary: AppColors.primary,
         onPrimary: Colors.white,
@@ -146,6 +157,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: AppColors.darkBackground,
+      textTheme: _textTheme(AppColors.darkText),
       colorScheme: ColorScheme.dark(
         primary: AppColors.darkPrimary,
         onPrimary: AppColors.darkBackground,

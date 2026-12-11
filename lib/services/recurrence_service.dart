@@ -94,31 +94,6 @@ class RecurrenceService {
     return dates;
   }
 
-  /// Validate reminders for premium constraints.
-  /// Returns reminders that are allowed for the user's tier.
-  List<Reminder> filterRemindersForTier({
-    required List<Reminder> reminders,
-    required bool isPremium,
-  }) {
-    if (isPremium) return reminders;
-
-    // Free users: max 1 reminder, no < 24h reminders
-    final allowed = reminders.where((r) => !r.isPremium).toList();
-    if (allowed.length > 1) {
-      return [allowed.first];
-    }
-    return allowed;
-  }
-
-  /// Validate recurrence type for premium constraints.
-  /// All recurrence types are now available for free users.
-  RecurrenceType validateRecurrenceForTier({
-    required RecurrenceType recurrence,
-    required bool isPremium,
-  }) {
-    return recurrence;
-  }
-
   // --- Private helpers ---
 
   DateTime _calculateCustomNext(

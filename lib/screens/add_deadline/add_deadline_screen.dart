@@ -10,9 +10,7 @@ import '../../providers/deadline_provider.dart';
 import '../../providers/app_state_provider.dart';
 import '../../widgets/app_card.dart';
 import '../../widgets/primary_button.dart';
-import '../../widgets/premium_paywall.dart';
 import '../../widgets/signup_prompt_card.dart';
-import '../../widgets/premium_hint_card.dart';
 import '../../widgets/recurrence_selector.dart';
 import '../../widgets/reminder_selector.dart';
 import '../../utils/date_utils.dart';
@@ -20,7 +18,6 @@ import '../../utils/date_utils.dart';
 class AddDeadlineScreen extends StatefulWidget {
   final VoidCallback onComplete;
   final VoidCallback onCancel;
-  final VoidCallback onOpenPremium;
   final VoidCallback onOpenSignup;
   final DeadlineSuggestion? initialSuggestion;
 
@@ -28,7 +25,6 @@ class AddDeadlineScreen extends StatefulWidget {
     super.key,
     required this.onComplete,
     required this.onCancel,
-    required this.onOpenPremium,
     required this.onOpenSignup,
     this.initialSuggestion,
   });
@@ -62,7 +58,6 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
 
   // Post-save prompt state
   bool _showSignupAfterSave = false;
-  bool _showPremiumHintAfterSave = false;
 
   @override
   void initState() {
@@ -102,16 +97,6 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
 
     final provider = context.read<DeadlineProvider>();
     final appState = context.read<AppStateProvider>();
-    final activeCount = provider.activeDeadlineCount;
-
-    // Block at 5+ active (6th deadline) if not premium
-    if (!appState.canAddNewDeadline(activeCount)) {
-      final result = await PremiumPaywall.show(context);
-      if (result != true) {
-        return;
-      }
-      if (!mounted) return;
-    }
 
     // Convert flexible reminders to legacy format for backward compat
     final legacyReminders = _selectedFlexibleReminders
@@ -143,10 +128,6 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
       _showSignupAfterSave = true;
     }
 
-    if (appState.shouldShowPremiumHint(newActiveCount)) {
-      _showPremiumHintAfterSave = true;
-    }
-
     setState(() => _showConfirmation = true);
   }
 
@@ -169,7 +150,6 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
       ];
       _showConfirmation = false;
       _showSignupAfterSave = false;
-      _showPremiumHintAfterSave = false;
     });
   }
 
@@ -554,9 +534,6 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
 
   /// Step 2: Recurrence + Reminders combined on one screen.
   Widget _buildRecurrenceAndReminders() {
-    final appState = context.watch<AppStateProvider>();
-    final isPremium = appState.isPremium;
-
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -582,11 +559,9 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
         RecurrenceSelector(
           selected: _recurrence,
           customRecurrence: _customRecurrence,
-          isPremium: isPremium,
           onChanged: (type) => setState(() => _recurrence = type),
           onCustomChanged: (custom) =>
               setState(() => _customRecurrence = custom),
-          onPremiumTap: widget.onOpenPremium,
         ),
 
         const SizedBox(height: 28),
@@ -596,10 +571,8 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
         // Reminder section
         ReminderSelector(
           selectedReminders: _selectedFlexibleReminders,
-          isPremium: isPremium,
           onChanged: (reminders) =>
               setState(() => _selectedFlexibleReminders = reminders),
-          onPremiumTap: widget.onOpenPremium,
         ),
 
         const SizedBox(height: 32),
@@ -808,21 +781,6 @@ class _AddDeadlineScreenState extends State<AddDeadlineScreen> {
             onDismiss: () {
               appState.dismissSignupPrompt();
               setState(() => _showSignupAfterSave = false);
-            },
-          ),
-        ],
-
-        // --- Premium hint after 5th active deadline ---
-        if (_showPremiumHintAfterSave) ...[
-          const SizedBox(height: 20),
-          PremiumHintCard(
-            onViewPremium: () {
-              appState.dismissPremiumHintAtFive();
-              widget.onOpenPremium();
-            },
-            onDismiss: () {
-              appState.dismissPremiumHintAtFive();
-              setState(() => _showPremiumHintAfterSave = false);
             },
           ),
         ],

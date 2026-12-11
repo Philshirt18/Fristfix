@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../theme/app_colors.dart';
 import '../../providers/deadline_provider.dart';
+import '../../models/deadline.dart';
 import '../../models/deadline_category.dart';
 import '../../models/deadline_suggestion.dart';
 import '../../widgets/deadline_card.dart';
 import '../../widgets/empty_state.dart';
+import '../../widgets/fade_slide_in.dart';
 
 class DeadlinesScreen extends StatefulWidget {
   final void Function(String id) onOpenDetail;
@@ -152,9 +154,13 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
                             return const SizedBox(height: 80);
                           }
                           final deadline = deadlines[index];
-                          return DeadlineCard(
-                            deadline: deadline,
-                            onTap: () => widget.onOpenDetail(deadline.id),
+                          return FadeSlideIn(
+                            index: index,
+                            child: DeadlineCard(
+                              deadline: deadline,
+                              onTap: () => widget.onOpenDetail(deadline.id),
+                              onComplete: () => _completeDeadline(context, deadline),
+                            ),
                           );
                         },
                       ),
@@ -257,6 +263,21 @@ class _DeadlinesScreenState extends State<DeadlinesScreen> {
           ),
           const SizedBox(height: 80),
         ],
+      ),
+    );
+  }
+
+  void _completeDeadline(BuildContext context, Deadline deadline) {
+    final provider = context.read<DeadlineProvider>();
+    provider.markAsCompleted(deadline.id);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          deadline.isRecurring
+              ? 'Erledigt. Nächste Frist wurde erstellt.'
+              : 'Erledigt. Diese Frist wurde archiviert.',
+        ),
+        behavior: SnackBarBehavior.floating,
       ),
     );
   }

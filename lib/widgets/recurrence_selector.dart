@@ -3,23 +3,18 @@ import '../models/recurrence.dart';
 import '../theme/app_colors.dart';
 
 /// Widget for selecting recurrence type.
-/// All recurrence options are available for free users.
 class RecurrenceSelector extends StatelessWidget {
   final RecurrenceType selected;
   final CustomRecurrence? customRecurrence;
-  final bool isPremium;
   final ValueChanged<RecurrenceType> onChanged;
   final ValueChanged<CustomRecurrence> onCustomChanged;
-  final VoidCallback onPremiumTap;
 
   const RecurrenceSelector({
     super.key,
     required this.selected,
     this.customRecurrence,
-    required this.isPremium,
     required this.onChanged,
     required this.onCustomChanged,
-    required this.onPremiumTap,
   });
 
   @override

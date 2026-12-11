@@ -58,5 +58,47 @@ class DeadlineSuggestion {
       category: DeadlineCategory.ausweisPass,
       icon: Icons.card_travel_outlined,
     ),
+    DeadlineSuggestion(
+      label: 'Führerschein',
+      type: DeadlineType.ablaufdatum,
+      category: DeadlineCategory.ausweisPass,
+      icon: Icons.directions_car_filled_outlined,
+    ),
+    DeadlineSuggestion(
+      label: 'Mietvertrag',
+      type: DeadlineType.kuendigungsfrist,
+      category: DeadlineCategory.wohnungMiete,
+      icon: Icons.home_outlined,
+    ),
+    DeadlineSuggestion(
+      label: 'Fitnessstudio',
+      type: DeadlineType.kuendigungsfrist,
+      category: DeadlineCategory.fitnessWellness,
+      icon: Icons.fitness_center_outlined,
+    ),
+    DeadlineSuggestion(
+      label: 'Streaming-Abo',
+      type: DeadlineType.kuendigungsfrist,
+      category: DeadlineCategory.sonstiges,
+      icon: Icons.play_circle_outline,
+    ),
+    DeadlineSuggestion(
+      label: 'Kita-Anmeldung',
+      type: DeadlineType.termin,
+      category: DeadlineCategory.schuleKita,
+      icon: Icons.child_care_outlined,
+    ),
+    DeadlineSuggestion(
+      label: 'Vorsorgetermin',
+      type: DeadlineType.termin,
+      category: DeadlineCategory.gesundheit,
+      icon: Icons.medical_services_outlined,
+    ),
+    DeadlineSuggestion(
+      label: 'Garantie',
+      type: DeadlineType.ablaufdatum,
+      category: DeadlineCategory.sonstiges,
+      icon: Icons.verified_outlined,
+    ),
   ];
 }

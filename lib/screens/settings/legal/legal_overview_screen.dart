@@ -6,7 +6,6 @@ class LegalOverviewScreen extends StatelessWidget {
   final VoidCallback onOpenImprint;
   final VoidCallback onOpenPrivacy;
   final VoidCallback onOpenTerms;
-  final VoidCallback onOpenSubscriptionTerms;
 
   const LegalOverviewScreen({
     super.key,
@@ -14,7 +13,6 @@ class LegalOverviewScreen extends StatelessWidget {
     required this.onOpenImprint,
     required this.onOpenPrivacy,
     required this.onOpenTerms,
-    required this.onOpenSubscriptionTerms,
   });
 
   @override
@@ -47,7 +45,6 @@ class LegalOverviewScreen extends StatelessWidget {
           _item(context, Icons.info_outline, 'Impressum', 'Anbieterkennzeichnung', onOpenImprint),
           _item(context, Icons.lock_outlined, 'Datenschutz', 'Wie FristFix mit deinen Daten umgeht', onOpenPrivacy),
           _item(context, Icons.article_outlined, 'AGB', 'Nutzungsbedingungen', onOpenTerms),
-          _item(context, Icons.credit_card_outlined, 'Abo & Widerruf', 'Informationen zu Premium, Laufzeit und Kündigung', onOpenSubscriptionTerms),
           _item(context, Icons.source_outlined, 'Lizenzen', 'Open-Source-Lizenzen', () {
             showLicensePage(context: context, applicationName: 'FristFix', applicationVersion: '1.0.0');
           }),

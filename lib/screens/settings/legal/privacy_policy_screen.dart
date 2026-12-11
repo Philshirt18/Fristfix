@@ -23,7 +23,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           const SizedBox(height: 16),
           _body(context,
             'Wir freuen uns über dein Interesse an FristFix. Der Schutz deiner Daten ist uns wichtig. FristFix ist eine App, mit der du wichtige Fristen wie Kündigungsfristen, Ausweise, TÜV, Versicherungen, Steuertermine, Wohnungsunterlagen, Schule/Kita und sonstigen Papierkram manuell speichern und dich rechtzeitig erinnern lassen kannst.\n\n'
-            'FristFix ist kein Vergleichsportal, vermittelt keine Verträge, zeigt keine Werbung und verdient nicht an Anbieterwechseln oder Kündigungen.'),
+            'FristFix ist vollständig kostenlos, kein Vergleichsportal, vermittelt keine Verträge, zeigt keine Werbung und verdient nicht an Anbieterwechseln oder Kündigungen.'),
           _s(context, '1. Verantwortlicher',
             'Verantwortlich für die Datenverarbeitung ist:\n\n'
             'Philipp Schaefer\nCortijo las padillas 2\n29749 Almayate\nSpanien\nE-Mail: appfactorymalaga@gmail.com\n\n'
@@ -64,17 +64,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
             'Wenn du Backup oder Synchronisierung aktivierst, werden deine Fristdaten in der Cloud gespeichert, damit du sie wiederherstellen oder später geräteübergreifend nutzen kannst.\n\n'
             'Dabei können die unter 3.1 genannten Fristdaten verarbeitet werden.\n\n'
             'Cloud-Backup ist optional. Ohne aktiviertes Backup bleiben deine Fristen lokal auf deinem Gerät.'),
-          _s(context, '3.4 Premium und Zahlungsdaten',
-            'Wenn du FristFix Premium kaufst, wird die Zahlungsabwicklung über die App-Stores von Apple oder Google sowie über RevenueCat verarbeitet.\n\n'
-            'Wir selbst erhalten keine vollständigen Zahlungsdaten wie Kreditkartennummern oder Bankdaten.\n\nVerarbeitet werden können insbesondere:\n\n'
-            '• Kaufstatus\n'
-            '• Abo-Status\n'
-            '• Produkt-ID, z. B. Jahresabo\n'
-            '• App-Store-Transaktionsinformationen\n'
-            '• anonyme oder pseudonyme RevenueCat-Nutzer-ID\n'
-            '• Informationen zur Wiederherstellung von Käufen\n\n'
-            'RevenueCat hilft uns dabei, Premium-Zugänge zu verwalten und Käufe wiederherzustellen.'),
-          _s(context, '3.5 Technische Daten',
+          _s(context, '3.4 Technische Daten',
             'Beim Betrieb der App können technische Daten verarbeitet werden, etwa:\n\n'
             '• Geräteinformationen\n'
             '• Betriebssystemversion\n'
@@ -91,8 +81,6 @@ class PrivacyPolicyScreen extends StatelessWidget {
             '• Verwaltung erledigter oder archivierter Fristen\n'
             '• optionale Kontoerstellung\n'
             '• optionales Backup und Wiederherstellung\n'
-            '• Verwaltung von Premium-Funktionen\n'
-            '• Wiederherstellung von Käufen\n'
             '• technische Sicherheit und Stabilität der App\n'
             '• Fehlerbehebung und Support'),
           _s(context, '5. Rechtsgrundlagen der Verarbeitung',
@@ -101,8 +89,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
             'Soweit die Verarbeitung erforderlich ist, um dir die App-Funktionen bereitzustellen, erfolgt sie zur Erfüllung des Nutzungsverhältnisses.\n\nDas betrifft insbesondere:\n\n'
             '• Speichern und Anzeigen deiner Fristen\n'
             '• Erinnerungsfunktionen\n'
-            '• Konto- und Backup-Funktionen\n'
-            '• Premium-Funktionen'),
+            '• Konto- und Backup-Funktionen'),
           _s(context, '5.2 Einwilligung, Art. 6 Abs. 1 lit. a DSGVO',
             'Wenn eine Verarbeitung nur mit deiner Einwilligung erfolgt, zum Beispiel bei optionalen Berechtigungen oder bestimmten Benachrichtigungen, verarbeiten wir Daten auf Grundlage deiner Einwilligung.\n\n'
             'Du kannst eine Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.'),
@@ -111,8 +98,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
             '• sicherer Betrieb der App\n'
             '• Verhinderung von Missbrauch\n'
             '• Fehlerbehebung\n'
-            '• Verbesserung der Stabilität\n'
-            '• Verwaltung von Premium-Zugängen'),
+            '• Verbesserung der Stabilität'),
           _s(context, '5.4 Gesetzliche Pflichten, Art. 6 Abs. 1 lit. c DSGVO',
             'Soweit wir gesetzlich verpflichtet sind, bestimmte Daten zu speichern oder offenzulegen, erfolgt die Verarbeitung auf Grundlage gesetzlicher Pflichten.'),
           _s(context, '6. App-Berechtigungen', ''),
@@ -139,40 +125,34 @@ class PrivacyPolicyScreen extends StatelessWidget {
             '• gegebenenfalls Firebase Crashlytics, falls technische Fehleranalyse aktiviert wird\n\n'
             'Firebase verarbeitet Daten im Rahmen der jeweiligen Dienstleistung. Google stellt für Firebase Datenverarbeitungs- und Sicherheitsbedingungen bereit.\n\n'
             'Wenn du kein Konto erstellst und kein Backup aktivierst, werden deine Fristdaten grundsätzlich nicht für Cloud-Backup an Firebase übertragen.'),
-          _s(context, '9. RevenueCat',
-            'Wir verwenden RevenueCat zur Verwaltung von In-App-Käufen und Premium-Abonnements.\n\n'
-            'RevenueCat verarbeitet Informationen zum Kauf- und Abo-Status, damit wir erkennen können, ob Premium-Funktionen freigeschaltet werden sollen und damit Käufe wiederhergestellt werden können.\n\n'
-            'Wir erhalten über RevenueCat keine vollständigen Zahlungsdaten wie Kreditkarten- oder Bankdaten.'),
-          _s(context, '10. Apple App Store und Google Play',
-            'Wenn du FristFix über den Apple App Store oder Google Play installierst oder dort ein Premium-Abo abschließt, verarbeiten Apple beziehungsweise Google personenbezogene Daten in eigener Verantwortung.\n\n'
+          _s(context, '9. Apple App Store und Google Play',
+            'Wenn du FristFix über den Apple App Store oder Google Play installierst, verarbeiten Apple beziehungsweise Google personenbezogene Daten in eigener Verantwortung.\n\n'
             'Für diese Verarbeitung gelten die Datenschutzbestimmungen von Apple beziehungsweise Google.'),
-          _s(context, '11. Keine Werbung, kein Tracking zu Werbezwecken',
+          _s(context, '10. Keine Werbung, kein Tracking zu Werbezwecken',
             'FristFix zeigt keine Werbung.\n\n'
             'FristFix verkauft keine personenbezogenen Daten.\n\n'
             'FristFix vermittelt keine Verträge und erhält keine Anbieter-Provisionen.\n\n'
             'Wir nutzen deine Fristdaten nicht, um dir Anbieterwechsel, Versicherungen, Verträge oder sonstige kommerzielle Angebote zu verkaufen.'),
-          _s(context, '12. Keine automatisierten Entscheidungen',
+          _s(context, '11. Keine automatisierten Entscheidungen',
             'FristFix trifft keine automatisierten Entscheidungen mit rechtlicher Wirkung oder ähnlich erheblicher Beeinträchtigung im Sinne von Art. 22 DSGVO.\n\n'
             'Die App erinnert dich lediglich an Daten, die du selbst eingetragen hast.'),
-          _s(context, '13. Empfänger personenbezogener Daten',
+          _s(context, '12. Empfänger personenbezogener Daten',
             'Personenbezogene Daten können, soweit erforderlich, an folgende Kategorien von Empfängern übermittelt werden:\n\n'
             '• technische Dienstleister\n'
             '• Hosting- und Cloud-Anbieter\n'
             '• Authentifizierungsanbieter\n'
-            '• Zahlungs- und Abo-Verwaltungsdienste\n'
             '• App-Store-Betreiber\n'
             '• Support- und Wartungsdienstleister\n'
             '• Behörden, sofern gesetzlich erforderlich\n\n'
             'Eine Weitergabe zu Werbezwecken findet nicht statt.'),
-          _s(context, '14. Drittlandübermittlungen',
-            'Bei der Nutzung von Firebase, Google-Diensten, Apple, Google Play oder RevenueCat kann eine Verarbeitung personenbezogener Daten außerhalb der Europäischen Union beziehungsweise des Europäischen Wirtschaftsraums stattfinden.\n\n'
+          _s(context, '13. Drittlandübermittlungen',
+            'Bei der Nutzung von Firebase, Google-Diensten, Apple oder Google Play kann eine Verarbeitung personenbezogener Daten außerhalb der Europäischen Union beziehungsweise des Europäischen Wirtschaftsraums stattfinden.\n\n'
             'Soweit Daten in Drittländer übertragen werden, erfolgt dies nur unter Beachtung der gesetzlichen Voraussetzungen, insbesondere auf Grundlage geeigneter Garantien wie Standardvertragsklauseln, Angemessenheitsbeschlüssen oder vergleichbarer Schutzmechanismen.'),
-          _s(context, '15. Speicherdauer',
+          _s(context, '14. Speicherdauer',
             'Wir speichern personenbezogene Daten nur so lange, wie es für die jeweiligen Zwecke erforderlich ist.\n\n'
             'Lokal gespeicherte Fristen bleiben auf deinem Gerät gespeichert, bis du sie löschst, archivierst, die App-Daten entfernst oder die App löschst.\n\n'
-            'Cloud-Backup-Daten bleiben gespeichert, solange dein Konto besteht oder bis du die Daten löschst.\n\n'
-            'Premium- und Kaufstatusdaten werden gespeichert, solange dies für die Verwaltung deines Abos, die Wiederherstellung von Käufen oder gesetzliche Nachweispflichten erforderlich ist.'),
-          _s(context, '16. Deine Rechte',
+            'Cloud-Backup-Daten bleiben gespeichert, solange dein Konto besteht oder bis du die Daten löschst.'),
+          _s(context, '15. Deine Rechte',
             'Du hast nach Maßgabe der DSGVO insbesondere folgende Rechte:\n\n'
             '• Recht auf Auskunft\n'
             '• Recht auf Berichtigung\n'
@@ -182,15 +162,15 @@ class PrivacyPolicyScreen extends StatelessWidget {
             '• Recht auf Widerspruch gegen bestimmte Verarbeitungen\n'
             '• Recht auf Widerruf erteilter Einwilligungen\n'
             '• Recht auf Beschwerde bei einer Datenschutzaufsichtsbehörde'),
-          _s(context, '17. Widerruf von Einwilligungen',
+          _s(context, '16. Widerruf von Einwilligungen',
             'Wenn eine Verarbeitung auf deiner Einwilligung beruht, kannst du diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.\n\n'
             'Beispiel: Du kannst Push-Benachrichtigungen jederzeit in den Systemeinstellungen deines Geräts deaktivieren.'),
-          _s(context, '18. Löschung deiner Daten',
+          _s(context, '17. Löschung deiner Daten',
             'Du kannst gespeicherte Fristen in der App löschen.\n\n'
             'Wenn du ein Konto nutzt, kannst du die Löschung deiner personenbezogenen Daten oder deines Kontos über folgende E-Mail-Adresse verlangen:\n\n'
             'appfactorymalaga@gmail.com\n\n'
             'Optional in der App: Wenn eine Konto-Löschfunktion implementiert ist, kannst du dein Konto auch direkt in den Einstellungen löschen.'),
-          _s(context, '19. Datensicherheit',
+          _s(context, '18. Datensicherheit',
             'Wir treffen technische und organisatorische Maßnahmen, um personenbezogene Daten vor Verlust, Missbrauch, unbefugtem Zugriff und unbefugter Offenlegung zu schützen.\n\nDazu gehören je nach Implementierung insbesondere:\n\n'
             '• lokale Speicherung auf dem Gerät\n'
             '• Zugriffsbeschränkungen\n'
@@ -198,13 +178,13 @@ class PrivacyPolicyScreen extends StatelessWidget {
             '• Zugriff nur auf erforderliche Daten\n'
             '• sichere Authentifizierungsverfahren\n'
             '• regelmäßige technische Updates'),
-          _s(context, '20. Kinder und Jugendliche',
+          _s(context, '19. Kinder und Jugendliche',
             'FristFix richtet sich nicht gezielt an Kinder unter 16 Jahren.\n\n'
             'Wenn du jünger als 16 Jahre bist, solltest du FristFix nur mit Zustimmung deiner Eltern oder Erziehungsberechtigten verwenden.'),
-          _s(context, '21. Änderungen dieser Datenschutzerklärung',
+          _s(context, '20. Änderungen dieser Datenschutzerklärung',
             'Wir können diese Datenschutzerklärung anpassen, wenn sich Funktionen der App, eingesetzte Dienste oder rechtliche Anforderungen ändern.\n\n'
             'Die jeweils aktuelle Version ist in der App unter „Datenschutz" abrufbar.'),
-          _s(context, '22. Kontakt',
+          _s(context, '21. Kontakt',
             'Bei Fragen zum Datenschutz kannst du uns kontaktieren:\n\n'
             'Philipp Schaefer\nCortijo las padillas 2\n29749 Almayate\nSpanien\nE-Mail: appfactorymalaga@gmail.com'),
           const SizedBox(height: 40),

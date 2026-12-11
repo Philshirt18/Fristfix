@@ -6,7 +6,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 import 'services/local_storage_service.dart';
 import 'services/firebase_auth_service.dart';
-import 'services/revenuecat_payment_service.dart';
 import 'services/notification_service.dart';
 import 'services/background_service.dart';
 import 'services/sync_service.dart';
@@ -58,7 +57,6 @@ void main() async {
 
   // Initialize services
   final authService = FirebaseAuthService();
-  final paymentService = RevenueCatPaymentService();
   final notificationService = NotificationService();
 
   // Remote repository
@@ -82,20 +80,16 @@ void main() async {
     storageService: storageService,
     localDeadlineRepo: localDeadlineRepo,
     authService: authService,
-    paymentService: paymentService,
     notificationService: notificationService,
     syncService: syncService,
   ));
 
   // Deferred initialization (after UI is showing)
-  _deferredInit(notificationService, paymentService);
+  _deferredInit(notificationService);
 }
 
 /// Non-critical initialization that runs after the UI is visible.
-Future<void> _deferredInit(
-  NotificationService notificationService,
-  RevenueCatPaymentService paymentService,
-) async {
+Future<void> _deferredInit(NotificationService notificationService) async {
   // Small delay to let UI render first
   await Future.delayed(const Duration(milliseconds: 500));
 
@@ -103,10 +97,5 @@ Future<void> _deferredInit(
   try {
     await notificationService.initialize().timeout(const Duration(seconds: 5));
     await notificationService.requestPermission().timeout(const Duration(seconds: 3));
-  } catch (_) {}
-
-  // RevenueCat
-  try {
-    await paymentService.initialize().timeout(const Duration(seconds: 5));
   } catch (_) {}
 }

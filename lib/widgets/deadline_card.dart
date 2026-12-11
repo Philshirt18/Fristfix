@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../models/deadline.dart';
 import '../models/deadline_status.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
 import '../utils/date_utils.dart';
 import 'status_badge.dart';
 import 'app_card.dart';
@@ -10,14 +12,64 @@ class DeadlineCard extends StatelessWidget {
   final Deadline deadline;
   final VoidCallback? onTap;
 
+  /// When set, the card can be swiped to mark the deadline as completed.
+  final VoidCallback? onComplete;
+
   const DeadlineCard({
     super.key,
     required this.deadline,
     this.onTap,
+    this.onComplete,
   });
 
   @override
   Widget build(BuildContext context) {
+    final card = _buildCard(context);
+
+    if (onComplete == null || deadline.isCompleted) return card;
+
+    return Dismissible(
+      // Include the due date so a recurring deadline that advances to its
+      // next occurrence is treated as a fresh item, not a re-appearing one.
+      key: ValueKey('${deadline.id}_${deadline.dueDate.toIso8601String()}'),
+      direction: DismissDirection.startToEnd,
+      background: _buildSwipeBackground(context),
+      confirmDismiss: (_) async {
+        HapticFeedback.mediumImpact();
+        return true;
+      },
+      onDismissed: (_) => onComplete!(),
+      child: card,
+    );
+  }
+
+  Widget _buildSwipeBackground(BuildContext context) {
+    return Container(
+      alignment: Alignment.centerLeft,
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      decoration: BoxDecoration(
+        color: AppColors.successOf(context).withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.check_circle, color: AppColors.successOf(context)),
+          const SizedBox(width: 8),
+          Text(
+            'Erledigt',
+            style: TextStyle(
+              color: AppColors.successOf(context),
+              fontWeight: FontWeight.w700,
+              fontSize: 14,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCard(BuildContext context) {
     final isCritical = deadline.status == DeadlineStatus.kritisch ||
         deadline.status == DeadlineStatus.bittePruefen;
 
@@ -33,7 +85,7 @@ class DeadlineCard extends StatelessWidget {
             height: 40,
             margin: const EdgeInsets.only(right: 12, top: 2),
             decoration: BoxDecoration(
-              color: AppColors.backgroundOf(context),
+              color: deadline.category.color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Padding(

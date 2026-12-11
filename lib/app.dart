@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'theme/app_theme.dart';
 import 'services/local_storage_service.dart';
 import 'services/auth_service.dart';
-import 'services/payment_service.dart';
 import 'services/notification_service.dart';
 import 'services/sync_service.dart';
 import 'data/local_deadline_repository.dart';
@@ -18,12 +17,10 @@ import 'screens/calendar/calendar_screen.dart';
 import 'screens/add_deadline/add_deadline_screen.dart';
 import 'screens/deadline_details/deadline_details_screen.dart';
 import 'screens/deadline_details/edit_deadline_screen.dart';
-import 'screens/premium/premium_screen.dart';
 import 'screens/settings/settings_screen.dart';
 import 'screens/settings/legal/terms_screen.dart';
 import 'screens/settings/legal/privacy_policy_screen.dart';
 import 'screens/settings/legal/imprint_screen.dart';
-import 'screens/settings/legal/subscription_terms_screen.dart';
 import 'screens/settings/legal/legal_overview_screen.dart';
 import 'screens/auth/signup_screen.dart';
 import 'models/deadline.dart';
@@ -34,7 +31,6 @@ class FristFixApp extends StatelessWidget {
   final LocalStorageService storageService;
   final LocalDeadlineRepository localDeadlineRepo;
   final AuthService authService;
-  final PaymentService paymentService;
   final NotificationService notificationService;
   final SyncService syncService;
 
@@ -43,7 +39,6 @@ class FristFixApp extends StatelessWidget {
     required this.storageService,
     required this.localDeadlineRepo,
     required this.authService,
-    required this.paymentService,
     required this.notificationService,
     required this.syncService,
   });
@@ -66,7 +61,6 @@ class FristFixApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => AppStateProvider(
             storage: storageService,
-            paymentService: paymentService,
             authService: authService,
           ),
         ),
@@ -79,7 +73,6 @@ class FristFixApp extends StatelessWidget {
         ),
         // Provide services for screens that need direct access
         Provider<AuthService>.value(value: authService),
-        Provider<PaymentService>.value(value: paymentService),
         Provider<SyncService>.value(value: syncService),
         Provider<NotificationService>.value(value: notificationService),
       ],
@@ -195,9 +188,6 @@ class _AppShellState extends State<_AppShell> {
   void _openSettings() =>
       setState(() => _overlayScreen = _OverlayScreen.settings);
 
-  void _openPremium() =>
-      setState(() => _overlayScreen = _OverlayScreen.premium);
-
   void _openSignup() =>
       setState(() => _overlayScreen = _OverlayScreen.signup);
 
@@ -212,9 +202,6 @@ class _AppShellState extends State<_AppShell> {
 
   void _openImprint() =>
       setState(() => _overlayScreen = _OverlayScreen.imprint);
-
-  void _openSubscriptionTerms() =>
-      setState(() => _overlayScreen = _OverlayScreen.subscriptionTerms);
 
   void _openAddDeadline() {
     setState(() {
@@ -272,13 +259,9 @@ class _AppShellState extends State<_AppShell> {
         case _OverlayScreen.settings:
           return SettingsScreen(
             onBack: _closeOverlay,
-            onOpenPremium: () =>
-                setState(() => _overlayScreen = _OverlayScreen.premium),
             onOpenSignup: _openSignup,
             onOpenLegal: _openLegalOverview,
           );
-        case _OverlayScreen.premium:
-          return PremiumScreen(onBack: _closeOverlay);
         case _OverlayScreen.signup:
           return SignupScreen(
             onBack: _closeOverlay,
@@ -290,7 +273,6 @@ class _AppShellState extends State<_AppShell> {
             onOpenImprint: _openImprint,
             onOpenPrivacy: _openPrivacy,
             onOpenTerms: _openTerms,
-            onOpenSubscriptionTerms: _openSubscriptionTerms,
           );
         case _OverlayScreen.terms:
           return TermsScreen(onBack: _closeOverlay);
@@ -298,8 +280,6 @@ class _AppShellState extends State<_AppShell> {
           return PrivacyPolicyScreen(onBack: _closeOverlay);
         case _OverlayScreen.imprint:
           return ImprintScreen(onBack: _closeOverlay);
-        case _OverlayScreen.subscriptionTerms:
-          return SubscriptionTermsScreen(onBack: _closeOverlay);
         case _OverlayScreen.addDeadline:
           return AddDeadlineScreen(
             key: ValueKey(_pendingSuggestion?.label ?? 'add'),
@@ -308,7 +288,6 @@ class _AppShellState extends State<_AppShell> {
               setState(() => _currentTab = 0);
             },
             onCancel: _closeOverlay,
-            onOpenPremium: _openPremium,
             onOpenSignup: _openSignup,
             initialSuggestion: _pendingSuggestion,
           );
@@ -323,13 +302,11 @@ class _AppShellState extends State<_AppShell> {
             onAddDeadline: _openAddDeadline,
             onOpenDetail: _openDetail,
             onOpenSettings: _openSettings,
-            onOpenPremium: _openPremium,
             onOpenSignup: _openSignup,
             onAddFromSuggestion: _openAddDeadlineFromSuggestion,
           ),
           CalendarScreen(
             onOpenDetail: _openDetail,
-            onOpenPremium: _openPremium,
             onOpenSettings: _openSettings,
           ),
           DeadlinesScreen(
@@ -388,12 +365,10 @@ enum _OverlayScreen {
   detail,
   edit,
   settings,
-  premium,
   signup,
   legalOverview,
   terms,
   privacy,
   imprint,
-  subscriptionTerms,
   addDeadline,
 }

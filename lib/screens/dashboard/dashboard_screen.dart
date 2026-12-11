@@ -3,17 +3,17 @@ import 'package:provider/provider.dart';
 import '../../theme/app_colors.dart';
 import '../../providers/deadline_provider.dart';
 import '../../providers/app_state_provider.dart';
+import '../../models/deadline.dart';
 import '../../models/deadline_suggestion.dart';
 import '../../widgets/deadline_card.dart';
 import '../../widgets/app_card.dart';
 import '../../widgets/signup_prompt_card.dart';
-import '../../widgets/premium_hint_card.dart';
+import '../../widgets/fade_slide_in.dart';
 
 class DashboardScreen extends StatelessWidget {
   final VoidCallback onAddDeadline;
   final void Function(String id) onOpenDetail;
   final VoidCallback onOpenSettings;
-  final VoidCallback onOpenPremium;
   final VoidCallback onOpenSignup;
   final void Function(DeadlineSuggestion suggestion) onAddFromSuggestion;
 
@@ -22,7 +22,6 @@ class DashboardScreen extends StatelessWidget {
     required this.onAddDeadline,
     required this.onOpenDetail,
     required this.onOpenSettings,
-    required this.onOpenPremium,
     required this.onOpenSignup,
     required this.onAddFromSuggestion,
   });
@@ -48,32 +47,39 @@ class DashboardScreen extends StatelessWidget {
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                _buildStatusHeader(context, critical),
+                _buildHeroHeader(context, critical),
                 const SizedBox(height: 20),
                 if (critical.isEmpty) _buildAllGoodCard(context),
                 if (critical.isNotEmpty)
-                  ...critical.map((d) => Padding(
+                  ...critical.asMap().entries.map((e) => Padding(
                         padding: const EdgeInsets.only(bottom: 12),
-                        child: DeadlineCard(deadline: d, onTap: () => onOpenDetail(d.id)),
+                        child: FadeSlideIn(
+                          index: e.key,
+                          child: DeadlineCard(
+                            deadline: e.value,
+                            onTap: () => onOpenDetail(e.value.id),
+                            onComplete: () => _completeDeadline(context, e.value),
+                          ),
+                        ),
                       )),
                 if (appState.shouldShowSignupPrompt(activeCount)) ...[
                   const SizedBox(height: 20),
                   SignupPromptCard(onSignup: onOpenSignup, onDismiss: () => appState.dismissSignupPrompt()),
                 ],
-                if (appState.shouldShowPremiumHint(activeCount)) ...[
-                  const SizedBox(height: 20),
-                  PremiumHintCard(
-                    onViewPremium: () { appState.dismissPremiumHintAtFive(); onOpenPremium(); },
-                    onDismiss: () => appState.dismissPremiumHintAtFive(),
-                  ),
-                ],
                 if (soonImportant.isNotEmpty) ...[
                   const SizedBox(height: 24),
                   Text('Bald wichtig', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textOf(context))),
                   const SizedBox(height: 12),
-                  ...soonImportant.map((d) => Padding(
+                  ...soonImportant.asMap().entries.map((e) => Padding(
                         padding: const EdgeInsets.only(bottom: 12),
-                        child: DeadlineCard(deadline: d, onTap: () => onOpenDetail(d.id)),
+                        child: FadeSlideIn(
+                          index: e.key,
+                          child: DeadlineCard(
+                            deadline: e.value,
+                            onTap: () => onOpenDetail(e.value.id),
+                            onComplete: () => _completeDeadline(context, e.value),
+                          ),
+                        ),
                       )),
                 ],
                 if (active.length > (critical.length + soonImportant.length)) ...[
@@ -82,19 +88,20 @@ class DashboardScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   ...active
                       .where((d) => !critical.contains(d) && !soonImportant.contains(d))
-                      .map((d) => Padding(
+                      .toList()
+                      .asMap()
+                      .entries
+                      .map((e) => Padding(
                             padding: const EdgeInsets.only(bottom: 12),
-                            child: DeadlineCard(deadline: d, onTap: () => onOpenDetail(d.id)),
+                            child: FadeSlideIn(
+                              index: e.key,
+                              child: DeadlineCard(
+                                deadline: e.value,
+                                onTap: () => onOpenDetail(e.value.id),
+                                onComplete: () => _completeDeadline(context, e.value),
+                              ),
+                            ),
                           )),
-                ],
-                if (!appState.isPremium && activeCount > 0 && activeCount < 5) ...[
-                  const SizedBox(height: 16),
-                  Center(
-                    child: Text(
-                      'Noch ${5 - activeCount} von 5 kostenlosen Fristen verfügbar',
-                      style: TextStyle(fontSize: 12, color: AppColors.mutedOf(context)),
-                    ),
-                  ),
                 ],
                 const SizedBox(height: 80),
               ],
@@ -150,27 +157,73 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStatusHeader(BuildContext context, List critical) {
-    if (critical.isNotEmpty) {
-      return Column(
+  Widget _buildHeroHeader(BuildContext context, List critical) {
+    final isCritical = critical.isNotEmpty;
+    final accent = isCritical ? AppColors.criticalOf(context) : AppColors.successOf(context);
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            accent.withValues(alpha: 0.14),
+            AppColors.primaryOf(context).withValues(alpha: 0.05),
+          ],
+        ),
+      ),
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Bitte prüfen', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.textOf(context))),
-          const SizedBox(height: 4),
-          Text(
-            critical.length == 1 ? 'Eine Frist ist bald erreicht.' : '${critical.length} Fristen sind bald erreicht.',
-            style: TextStyle(fontSize: 15, color: AppColors.mutedOf(context)),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isCritical ? 'Bitte prüfen' : 'Alles im Blick',
+                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.textOf(context)),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  isCritical
+                      ? (critical.length == 1 ? 'Eine Frist ist bald erreicht.' : '${critical.length} Fristen sind bald erreicht.')
+                      : 'Keine kritischen Fristen diese Woche.',
+                  style: TextStyle(fontSize: 15, color: AppColors.mutedOf(context)),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: 0.16),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              isCritical ? Icons.notifications_active_outlined : Icons.check_circle_outline,
+              color: accent,
+            ),
           ),
         ],
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('Alles im Blick', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.textOf(context))),
-        const SizedBox(height: 4),
-        Text('Keine kritischen Fristen diese Woche.', style: TextStyle(fontSize: 15, color: AppColors.mutedOf(context))),
-      ],
+      ),
+    );
+  }
+
+  void _completeDeadline(BuildContext context, Deadline deadline) {
+    final provider = context.read<DeadlineProvider>();
+    provider.markAsCompleted(deadline.id);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          deadline.isRecurring
+              ? 'Erledigt. Nächste Frist wurde erstellt.'
+              : 'Erledigt. Diese Frist wurde archiviert.',
+        ),
+        behavior: SnackBarBehavior.floating,
+      ),
     );
   }
 

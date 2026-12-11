@@ -7,20 +7,16 @@ import '../models/deadline.dart';
 ///
 /// This service handles:
 /// - Onboarding state
-/// - Signup/premium prompt dismissals
-/// - Premium cache
+/// - Signup prompt dismissals
 /// - Login state cache
 /// - Backup enabled flag
 /// - App preferences
 class LocalStorageService {
   static const String _onboardingCompleteKey = 'onboarding_complete';
   static const String _selectedCategoriesKey = 'selected_categories';
-  static const String _isPremiumCacheKey = 'is_premium_cache';
   static const String _isLoggedInCacheKey = 'is_logged_in_cache';
   static const String _hasDismissedSignupPromptKey = 'has_dismissed_signup_prompt';
-  static const String _hasSeenPremiumHintAtFiveKey = 'has_seen_premium_hint_at_five';
   static const String _backupEnabledKey = 'backup_enabled';
-  static const String _introOfferEnabledKey = 'intro_offer_enabled';
 
   // Legacy key for migration
   static const String _legacyDeadlinesKey = 'deadlines';
@@ -68,14 +64,6 @@ class LocalStorageService {
     await _prefs.setStringList(_selectedCategoriesKey, categories);
   }
 
-  // --- Premium Cache ---
-
-  bool get isPremiumCache => _prefs.getBool(_isPremiumCacheKey) ?? false;
-
-  Future<void> setIsPremiumCache(bool value) async {
-    await _prefs.setBool(_isPremiumCacheKey, value);
-  }
-
   // --- Login Cache ---
 
   bool get isLoggedInCache => _prefs.getBool(_isLoggedInCacheKey) ?? false;
@@ -93,29 +81,11 @@ class LocalStorageService {
     await _prefs.setBool(_hasDismissedSignupPromptKey, value);
   }
 
-  // --- Premium Hint at 5 ---
-
-  bool get hasSeenPremiumHintAtFive =>
-      _prefs.getBool(_hasSeenPremiumHintAtFiveKey) ?? false;
-
-  Future<void> setHasSeenPremiumHintAtFive(bool value) async {
-    await _prefs.setBool(_hasSeenPremiumHintAtFiveKey, value);
-  }
-
   // --- Backup ---
 
   bool get backupEnabled => _prefs.getBool(_backupEnabledKey) ?? false;
 
   Future<void> setBackupEnabled(bool value) async {
     await _prefs.setBool(_backupEnabledKey, value);
-  }
-
-  // --- Intro Offer ---
-
-  bool get introOfferEnabled =>
-      _prefs.getBool(_introOfferEnabledKey) ?? true;
-
-  Future<void> setIntroOfferEnabled(bool value) async {
-    await _prefs.setBool(_introOfferEnabledKey, value);
   }
 }

@@ -6,7 +6,6 @@ import '../../models/deadline_category.dart';
 import '../../models/recurrence.dart';
 import '../../models/reminder.dart';
 import '../../providers/deadline_provider.dart';
-import '../../providers/app_state_provider.dart';
 import '../../utils/date_utils.dart';
 import '../../widgets/primary_button.dart';
 import '../../widgets/recurrence_selector.dart';
@@ -109,9 +108,6 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final appState = context.watch<AppStateProvider>();
-    final isPremium = appState.isPremium;
-
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -163,12 +159,12 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
                       horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? AppColors.primaryLightOf(context)
+                        ? cat.color.withValues(alpha: 0.14)
                         : AppColors.cardOf(context),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: isSelected
-                          ? AppColors.primaryOf(context)
+                          ? cat.color
                           : AppColors.dividerOf(context),
                     ),
                   ),
@@ -178,7 +174,7 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
                       Icon(cat.icon,
                           size: 16,
                           color: isSelected
-                              ? AppColors.primaryOf(context)
+                              ? cat.color
                               : AppColors.mutedOf(context)),
                       const SizedBox(width: 6),
                       Text(
@@ -186,7 +182,7 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
                         style: TextStyle(
                           fontSize: 13,
                           color: isSelected
-                              ? AppColors.primaryOf(context)
+                              ? cat.color
                               : AppColors.textOf(context),
                           fontWeight: isSelected
                               ? FontWeight.w600
@@ -273,20 +269,9 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
           RecurrenceSelector(
             selected: _recurrence,
             customRecurrence: _customRecurrence,
-            isPremium: isPremium,
             onChanged: (type) => setState(() => _recurrence = type),
             onCustomChanged: (custom) =>
                 setState(() => _customRecurrence = custom),
-            onPremiumTap: () {
-              // Navigate to premium screen
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text(
-                      'Diese Funktion ist mit FristFix Premium verfügbar.'),
-                  behavior: SnackBarBehavior.floating,
-                ),
-              );
-            },
           ),
 
           const SizedBox(height: 24),
@@ -296,18 +281,8 @@ class _EditDeadlineScreenState extends State<EditDeadlineScreen> {
           // Erinnerungen
           ReminderSelector(
             selectedReminders: _flexibleReminders,
-            isPremium: isPremium,
             onChanged: (reminders) =>
                 setState(() => _flexibleReminders = reminders),
-            onPremiumTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text(
-                      'Erweiterte Erinnerungen sind mit Premium verfügbar.'),
-                  behavior: SnackBarBehavior.floating,
-                ),
-              );
-            },
           ),
 
           const SizedBox(height: 24),

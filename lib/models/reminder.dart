@@ -34,13 +34,6 @@ class Reminder {
     this.exactDateTime,
   });
 
-  /// Whether this reminder requires premium (< 24 hours or absolute).
-  bool get isPremium {
-    if (type == ReminderType.absolute) return true;
-    if (offsetMinutes != null && offsetMinutes! < 1440) return true; // < 24h
-    return false;
-  }
-
   /// Human-readable label for this reminder.
   String get label {
     if (type == ReminderType.absolute && exactDateTime != null) {

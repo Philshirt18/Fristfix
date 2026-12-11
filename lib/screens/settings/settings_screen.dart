@@ -4,21 +4,18 @@ import '../../theme/app_colors.dart';
 import '../../providers/app_state_provider.dart';
 import '../../providers/deadline_provider.dart';
 import '../../providers/theme_provider.dart';
-import '../../services/payment_service.dart';
 import '../../services/auth_service.dart';
 import '../../widgets/app_card.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SettingsScreen extends StatefulWidget {
   final VoidCallback onBack;
-  final VoidCallback onOpenPremium;
   final VoidCallback onOpenSignup;
   final VoidCallback onOpenLegal;
 
   const SettingsScreen({
     super.key,
     required this.onBack,
-    required this.onOpenPremium,
     required this.onOpenSignup,
     required this.onOpenLegal,
   });
@@ -112,16 +109,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             : 'Ohne Konto bleiben deine Fristen nur auf diesem Gerät gespeichert.',
             icon: appState.isLoggedIn ? Icons.cloud_done_outlined : Icons.info_outline,
           ),
-
-          const SizedBox(height: 24),
-
-          // --- Premium ---
-          _sectionHeader(context, 'Premium'),
-          const SizedBox(height: 12),
-          _item(context, Icons.star_outline, appState.isPremium ? 'Premium verwalten' : 'Premium aktivieren',
-            subtitle: appState.isPremium ? 'Premium ist aktiv' : null, onTap: widget.onOpenPremium),
-          if (!appState.isPremium)
-            _item(context, Icons.restore, 'Käufe wiederherstellen', onTap: () => _handleRestore(context, appState)),
 
           const SizedBox(height: 24),
 
@@ -241,19 +228,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('E-Mail: appfactorymalaga@gmail.com')),
       );
-    }
-  }
-
-  Future<void> _handleRestore(BuildContext context, AppStateProvider appState) async {
-    final result = await appState.restorePurchases();
-    if (!context.mounted) return;
-    switch (result) {
-      case RestoreResult.premiumRestored:
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Premium wurde wiederhergestellt.')));
-      case RestoreResult.noPurchaseFound:
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Wir konnten kein aktives Premium finden.')));
-      case RestoreResult.error:
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Das hat leider nicht geklappt. Bitte versuche es später erneut.')));
     }
   }
 

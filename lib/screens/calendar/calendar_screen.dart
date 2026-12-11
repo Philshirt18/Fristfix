@@ -3,23 +3,20 @@ import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 import '../../theme/app_colors.dart';
 import '../../providers/deadline_provider.dart';
-import '../../providers/app_state_provider.dart';
 import '../../models/deadline.dart';
 import '../../models/deadline_status.dart';
 import '../../widgets/deadline_card.dart';
+import '../../widgets/fade_slide_in.dart';
 
 /// Fristenkalender – Monatsübersicht für gespeicherte Fristen.
 /// Zeigt nur Fristen aus dem lokalen State, kein Netzwerkzugriff nötig.
-/// Premium-Feature: Free-Nutzer sehen einen Upgrade-Hinweis.
 class CalendarScreen extends StatefulWidget {
   final void Function(String id) onOpenDetail;
-  final VoidCallback onOpenPremium;
   final VoidCallback onOpenSettings;
 
   const CalendarScreen({
     super.key,
     required this.onOpenDetail,
-    required this.onOpenPremium,
     required this.onOpenSettings,
   });
 
@@ -40,12 +37,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<DeadlineProvider>();
-    final appState = context.watch<AppStateProvider>();
-
-    // --- Premium Gate ---
-    if (!appState.isPremium) {
-      return _buildPremiumGate(context);
-    }
 
     final deadlines = provider.activeDeadlines;
     final selectedDay = _selectedDay ?? _focusedDay;
@@ -163,39 +154,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
     );
   }
 
-  // --- Premium Gate Screen ---
-  Widget _buildPremiumGate(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Fristenkalender'),
-        actions: [
-          IconButton(icon: const Icon(Icons.settings_outlined), onPressed: widget.onOpenSettings),
-        ],
-      ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.calendar_month_outlined, size: 56, color: AppColors.primaryOf(context).withValues(alpha: 0.5)),
-              const SizedBox(height: 24),
-              Text('Fristenkalender freischalten',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.textOf(context)),
-                textAlign: TextAlign.center),
-              const SizedBox(height: 10),
-              Text('Sieh deine Fristen im Monatsüberblick und erkenne frühzeitig, was bald wichtig wird.',
-                style: TextStyle(fontSize: 15, color: AppColors.mutedOf(context), height: 1.5),
-                textAlign: TextAlign.center),
-              const SizedBox(height: 28),
-              SizedBox(width: double.infinity, child: ElevatedButton(onPressed: widget.onOpenPremium, child: const Text('Premium ansehen'))),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   // --- Leerzustand: Monat ohne Fristen ---
   Widget _buildMonthEmpty(BuildContext context) {
     return Center(
@@ -230,9 +188,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
       children: [
         Text(headline, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.mutedOf(context))),
         const SizedBox(height: 10),
-        ...deadlines.map((d) => Padding(
+        ...deadlines.asMap().entries.map((e) => Padding(
           padding: const EdgeInsets.only(bottom: 10),
-          child: DeadlineCard(deadline: d, onTap: () => widget.onOpenDetail(d.id)),
+          child: FadeSlideIn(
+            index: e.key,
+            child: DeadlineCard(deadline: e.value, onTap: () => widget.onOpenDetail(e.value.id)),
+          ),
         )),
       ],
     );

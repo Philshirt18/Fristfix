@@ -7,6 +7,7 @@ import '../../utils/date_utils.dart';
 import '../../widgets/status_badge.dart';
 import '../../widgets/app_card.dart';
 import '../../widgets/primary_button.dart';
+import '../../utils/calendar_export_utils.dart';
 
 class DeadlineDetailsScreen extends StatelessWidget {
   final String deadlineId;
@@ -158,6 +159,7 @@ class DeadlineDetailsScreen extends StatelessWidget {
                 icon: deadline.category.icon,
                 label: 'Kategorie',
                 value: deadline.category.label,
+                iconColor: deadline.category.color,
               ),
               const SizedBox(height: 12),
 
@@ -250,6 +252,17 @@ class DeadlineDetailsScreen extends StatelessWidget {
 
               SizedBox(
                 width: double.infinity,
+                height: 56,
+                child: OutlinedButton.icon(
+                  onPressed: () => _addToCalendar(context, deadline),
+                  icon: const Icon(Icons.calendar_month_outlined, size: 20),
+                  label: const Text('Zum Kalender hinzufügen'),
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              SizedBox(
+                width: double.infinity,
                 child: TextButton(
                   onPressed: () {
                     provider.archiveDeadline(deadline.id);
@@ -318,12 +331,13 @@ class DeadlineDetailsScreen extends StatelessWidget {
     required IconData icon,
     required String label,
     required String value,
+    Color? iconColor,
   }) {
     return AppCard(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: AppColors.mutedOf(context)),
+          Icon(icon, size: 20, color: iconColor ?? AppColors.mutedOf(context)),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -351,6 +365,32 @@ class DeadlineDetailsScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _addToCalendar(BuildContext context, Deadline deadline) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final added = await CalendarExportUtils.addToDeviceCalendar(deadline);
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            added
+                ? 'Frist wurde zum Kalender hinzugefügt.'
+                : 'Kalender-Export wurde abgebrochen.',
+          ),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    } catch (_) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Kalender-Export wird auf diesem Gerät nicht unterstützt.',
+          ),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 
   void _showDeleteDialog(

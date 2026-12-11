@@ -1,18 +1,14 @@
 /// Recurrence types for deadlines.
-/// Weekly and custom are premium-only features.
 enum RecurrenceType {
   none('Keine Wiederholung'),
-  weekly('Wöchentlich'),       // PREMIUM
+  weekly('Wöchentlich'),
   monthly('Monatlich'),
   halfYearly('Halbjährlich'),
   yearly('Jährlich'),
-  custom('Benutzerdefiniert'); // PREMIUM
+  custom('Benutzerdefiniert');
 
   final String label;
   const RecurrenceType(this.label);
-
-  /// All recurrence types are available in the free tier.
-  bool get isPremium => false;
 
   static RecurrenceType fromString(String value) {
     return RecurrenceType.values.firstWhere(
@@ -41,7 +37,6 @@ enum RecurrenceUnit {
 }
 
 /// Custom recurrence rule (e.g. every 3 months).
-/// Only available for premium users.
 class CustomRecurrence {
   final int interval;
   final RecurrenceUnit unit;

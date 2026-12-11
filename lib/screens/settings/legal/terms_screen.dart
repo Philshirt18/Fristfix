@@ -55,31 +55,11 @@ class TermsScreen extends StatelessWidget {
             'Ein Konto ist für die grundlegende Nutzung der App nicht erforderlich, kann aber für bestimmte Zusatzfunktionen notwendig sein.\n\n'
             'Die Einzelheiten zur Datenverarbeitung ergeben sich aus der Datenschutzerklärung.'),
 
-          _section(context, '5. Premium-Funktionen',
-            'FristFix kann kostenlose und kostenpflichtige Funktionen anbieten.\n\n'
-            'Die kostenlose Version kann insbesondere auf eine bestimmte Anzahl aktiver Fristen beschränkt sein.\n\n'
-            'FristFix Premium kann zusätzliche Funktionen enthalten, insbesondere:\n\n'
-            '• unbegrenzt viele aktive Fristen\n'
-            '• mehrere Erinnerungen pro Frist\n'
-            '• Backup- und Synchronisierungsfunktionen\n'
-            '• weitere zukünftige Zusatzfunktionen\n\n'
-            'Die jeweils verfügbaren Premium-Funktionen werden in der App angezeigt.'),
+          _section(context, '5. Kostenlose Nutzung',
+            'FristFix ist vollständig kostenlos nutzbar. Es gibt keine kostenpflichtigen Zusatzfunktionen, kein Abonnement und keine In-App-Käufe.\n\n'
+            'Alle Funktionen der App, insbesondere die Anzahl speicherbarer Fristen, Erinnerungen, Wiederholungen und die Kalenderansicht, stehen allen Nutzern uneingeschränkt zur Verfügung.'),
 
-          _section(context, '6. Preise und Zahlung',
-            'Der Preis für FristFix Premium wird in der App angezeigt.\n\n'
-            'Geplant ist insbesondere ein Jahresabo zum Preis von:\n\n'
-            '5,99 € pro Jahr\n\n'
-            'Gegebenenfalls kann ein Einführungsangebot angeboten werden, z. B.:\n\n'
-            '3,99 € im ersten Jahr, danach 5,99 € pro Jahr\n\n'
-            'Die Zahlung und Verwaltung von Abonnements erfolgt über den jeweiligen App Store, also insbesondere den Apple App Store oder Google Play.\n\n'
-            'Für Abschluss, Verlängerung, Kündigung und Rückerstattung von App-Store-Abonnements gelten ergänzend die Bedingungen des jeweiligen App-Store-Anbieters.'),
-
-          _section(context, '7. Laufzeit und Kündigung von Premium-Abos',
-            'Premium-Abonnements verlängern sich entsprechend den Bedingungen des jeweiligen App Stores automatisch, sofern sie nicht rechtzeitig über den jeweiligen App Store gekündigt werden.\n\n'
-            'Die Kündigung eines Abonnements muss über den jeweiligen App Store erfolgen.\n\n'
-            'Wir haben keinen unmittelbaren Zugriff auf die Zahlungsdaten des Nutzers und können App-Store-Abonnements nur im Rahmen der von Apple oder Google bereitgestellten Möglichkeiten verwalten.'),
-
-          _section(context, '8. Verantwortung des Nutzers',
+          _section(context, '6. Verantwortung des Nutzers',
             'Der Nutzer ist selbst dafür verantwortlich, dass die von ihm eingegebenen Daten richtig, vollständig und aktuell sind.\n\n'
             'Dies betrifft insbesondere:\n\n'
             '• Fristdaten\n'
@@ -92,7 +72,7 @@ class TermsScreen extends StatelessWidget {
             'Der Nutzer ist außerdem selbst dafür verantwortlich, wichtige Fristen anhand der jeweiligen Originalunterlagen, Verträge, behördlichen Schreiben oder gesetzlichen Vorgaben zu prüfen.\n\n'
             'FristFix erinnert nur an die vom Nutzer eingegebenen oder bestätigten Daten. Die App kann nicht garantieren, dass eine Frist rechtlich, vertraglich oder tatsächlich korrekt ist.'),
 
-          _section(context, '9. Keine Rechts-, Steuer- oder Vertragsberatung',
+          _section(context, '7. Keine Rechts-, Steuer- oder Vertragsberatung',
             'FristFix bietet keine Rechtsberatung, Steuerberatung, Finanzberatung oder Vertragsberatung.\n\n'
             'Die App unterstützt Nutzer lediglich organisatorisch dabei, selbst eingetragene Fristen im Blick zu behalten.\n\n'
             'FristFix ersetzt insbesondere nicht:\n\n'
@@ -103,7 +83,7 @@ class TermsScreen extends StatelessWidget {
             '• die Beratung durch Verbraucherzentralen\n'
             '• die Prüfung durch Behörden oder Vertragspartner'),
 
-          _section(context, '10. Erinnerungen und Benachrichtigungen',
+          _section(context, '8. Erinnerungen und Benachrichtigungen',
             'FristFix kann Nutzer an gespeicherte Fristen erinnern.\n\n'
             'Benachrichtigungen können jedoch von verschiedenen Faktoren abhängen, insbesondere:\n\n'
             '• Geräteeinstellungen\n'
@@ -118,7 +98,7 @@ class TermsScreen extends StatelessWidget {
             'Wir übernehmen keine Garantie dafür, dass jede Erinnerung zu jedem Zeitpunkt fehlerfrei, rechtzeitig oder überhaupt angezeigt wird.\n\n'
             'Der Nutzer bleibt selbst dafür verantwortlich, wichtige Fristen eigenständig zu prüfen und einzuhalten.'),
 
-          _section(context, '11. Keine Garantie für Fristen',
+          _section(context, '9. Keine Garantie für Fristen',
             'FristFix übernimmt keine Garantie dafür, dass gespeicherte Fristen korrekt, vollständig, rechtzeitig, rechtlich zutreffend oder wirtschaftlich sinnvoll sind.\n\n'
             'Insbesondere übernehmen wir keine Garantie dafür, dass:\n\n'
             '• eine Kündigungsfrist korrekt berechnet wurde\n'
@@ -129,7 +109,7 @@ class TermsScreen extends StatelessWidget {
             '• durch die Nutzung der App Kosten, Nachteile oder Schäden vermieden werden\n\n'
             'FristFix ist eine organisatorische Erinnerungs- und Planungshilfe. Die Verantwortung für die Einhaltung von Fristen liegt beim Nutzer.'),
 
-          _section(context, '12. Haftung bei verpassten Fristen',
+          _section(context, '10. Haftung bei verpassten Fristen',
             'Der Nutzer erkennt an, dass FristFix lediglich eine unterstützende Erinnerungsfunktion bereitstellt.\n\n'
             'Wir haften nicht für Schäden, Kosten, Nachteile, Vertragsverlängerungen, versäumte Kündigungen, verpasste Termine, behördliche Nachteile oder sonstige Folgen, die dadurch entstehen, dass eine Frist nicht, falsch oder verspätet eingehalten wird, soweit dies gesetzlich zulässig ist.\n\n'
             'Dies gilt insbesondere, wenn die Fristversäumnis beruht auf:\n\n'
@@ -142,11 +122,11 @@ class TermsScreen extends StatelessWidget {
             '• technischen Störungen des Geräts\n'
             '• Betriebssystemproblemen\n'
             '• fehlender Internetverbindung\n'
-            '• App-Store-, Firebase-, RevenueCat- oder sonstigen Drittanbieter-Störungen\n'
+            '• App-Store-, Firebase- oder sonstigen Drittanbieter-Störungen\n'
             '• unterlassener Prüfung der Originalunterlagen durch den Nutzer\n\n'
             'Die Pflicht des Nutzers, wichtige Fristen selbst zu prüfen und geeignete eigene Sicherungsmaßnahmen zu treffen, bleibt unberührt.'),
 
-          _section(context, '13. Gesetzliche Haftungsgrenzen',
+          _section(context, '11. Gesetzliche Haftungsgrenzen',
             'Unsere Haftung ist nicht ausgeschlossen oder beschränkt bei:\n\n'
             '• Vorsatz\n'
             '• grober Fahrlässigkeit\n'
@@ -158,7 +138,7 @@ class TermsScreen extends StatelessWidget {
             'Wesentliche Vertragspflichten sind solche Pflichten, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung der Nutzer regelmäßig vertrauen darf.\n\n'
             'Im Übrigen ist die Haftung, soweit gesetzlich zulässig, ausgeschlossen.'),
 
-          _section(context, '14. Verfügbarkeit der App',
+          _section(context, '12. Verfügbarkeit der App',
             'Wir bemühen uns um einen zuverlässigen Betrieb der App.\n\n'
             'Wir gewährleisten jedoch keine ununterbrochene, fehlerfreie oder jederzeit verfügbare Nutzung.\n\n'
             'Die Verfügbarkeit kann insbesondere eingeschränkt sein durch:\n\n'
@@ -170,27 +150,25 @@ class TermsScreen extends StatelessWidget {
             '• Störungen bei Drittanbietern\n'
             '• höhere Gewalt'),
 
-          _section(context, '15. Drittanbieter',
+          _section(context, '13. Drittanbieter',
             'Für bestimmte Funktionen können Drittanbieter eingesetzt werden, insbesondere:\n\n'
             '• Apple App Store\n'
             '• Google Play\n'
             '• Firebase\n'
-            '• RevenueCat\n'
             '• gegebenenfalls weitere technische Dienstleister\n\n'
             'Für Dienste und Systeme dieser Drittanbieter gelten ergänzend deren jeweilige Nutzungs- und Datenschutzbedingungen.\n\n'
             'Wir haften nicht für Störungen oder Ausfälle, die im Verantwortungsbereich von Drittanbietern liegen, soweit gesetzlich zulässig.'),
 
-          _section(context, '16. Pflichten des Nutzers',
+          _section(context, '14. Pflichten des Nutzers',
             'Der Nutzer verpflichtet sich, die App nur rechtmäßig zu verwenden.\n\n'
             'Unzulässig ist insbesondere:\n\n'
             '• missbräuchliche Nutzung der App\n'
             '• Manipulation der App\n'
-            '• Umgehung von Premium-Beschränkungen\n'
             '• Nutzung automatisierter Zugriffe ohne Erlaubnis\n'
             '• Eingabe rechtswidriger Inhalte\n'
             '• Verletzung von Rechten Dritter'),
 
-          _section(context, '17. Änderungen der App',
+          _section(context, '15. Änderungen der App',
             'Wir dürfen die App weiterentwickeln, verbessern, ändern oder einzelne Funktionen anpassen, soweit dies für Nutzer zumutbar ist.\n\n'
             'Dies kann insbesondere erforderlich sein zur:\n\n'
             '• Verbesserung der Sicherheit\n'
@@ -200,37 +178,32 @@ class TermsScreen extends StatelessWidget {
             '• Einführung neuer Funktionen\n'
             '• Entfernung nicht mehr unterstützter Funktionen'),
 
-          _section(context, '18. Änderungen dieser AGB',
+          _section(context, '16. Änderungen dieser AGB',
             'Wir können diese AGB ändern, wenn dies aus sachlichen Gründen erforderlich ist, insbesondere bei:\n\n'
             '• Änderungen der App-Funktionen\n'
             '• Änderungen der Rechtslage\n'
             '• Änderungen technischer Abläufe\n'
-            '• Einführung neuer Premium-Funktionen\n'
             '• Anpassungen an App-Store-Vorgaben\n\n'
             'Über wesentliche Änderungen informieren wir Nutzer in geeigneter Weise.'),
 
-          _section(context, '19. Datenschutz',
+          _section(context, '17. Datenschutz',
             'Informationen zur Verarbeitung personenbezogener Daten enthält unsere Datenschutzerklärung.\n\n'
             'Diese ist in der App unter „Datenschutz" abrufbar.'),
 
-          _section(context, '20. Widerrufsrecht',
-            'Wenn der Nutzer Verbraucher ist, kann ihm bei kostenpflichtigen digitalen Leistungen ein gesetzliches Widerrufsrecht zustehen.\n\n'
-            'Für über den Apple App Store oder Google Play abgeschlossene Käufe und Abonnements gelten die jeweiligen Widerrufs-, Erstattungs- und Kündigungsbedingungen des App-Store-Anbieters.'),
-
-          _section(context, '21. Anwendbares Recht',
+          _section(context, '18. Anwendbares Recht',
             'Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts.\n\n'
             'Wenn der Nutzer Verbraucher ist und seinen gewöhnlichen Aufenthalt in einem anderen Staat der Europäischen Union hat, bleiben zwingende Verbraucherschutzvorschriften dieses Staates unberührt.'),
 
-          _section(context, '22. Streitbeilegung',
+          _section(context, '19. Streitbeilegung',
             'Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit:\n\n'
             'https://ec.europa.eu/consumers/odr/\n\n'
             'Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen, sofern keine gesetzliche Pflicht besteht.'),
 
-          _section(context, '23. Schlussbestimmungen',
+          _section(context, '20. Schlussbestimmungen',
             'Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.\n\n'
             'Anstelle der unwirksamen Bestimmung gelten die gesetzlichen Vorschriften.'),
 
-          _section(context, '24. Kontakt',
+          _section(context, '21. Kontakt',
             'Bei Fragen zu diesen AGB erreichst du uns unter:\n\n'
             'Philipp Schaefer\n'
             'Cortijo las padillas 2\n'
